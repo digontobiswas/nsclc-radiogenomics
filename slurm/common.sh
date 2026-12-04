@@ -7,12 +7,13 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"
 REPO="$(pwd)"
 if [ -n "$MODULES" ]; then module load $MODULES; fi
-if ! command -v conda >/dev/null 2>&1; then
-  for c in "$HOME/miniconda3" "$HOME/anaconda3" "$HOME/miniforge3"; do
-    [ -f "$c/etc/profile.d/conda.sh" ] && source "$c/etc/profile.d/conda.sh" && break
-  done
-fi
-source "$(conda info --base)/etc/profile.d/conda.sh"
+# conda.sh makes `conda activate` work in batch jobs (this HPC: /home/apps/anaconda3)
+CONDA_SH="${CONDA_SH:-}"
+for c in "$CONDA_SH" /home/apps/anaconda3/etc/profile.d/conda.sh "$HOME/miniforge3/etc/profile.d/conda.sh"          "$HOME/miniconda3/etc/profile.d/conda.sh" "$HOME/anaconda3/etc/profile.d/conda.sh"; do
+  if [ -n "$c" ] && [ -f "$c" ]; then source "$c"; break; fi
+done
+if ! command -v conda >/dev/null 2>&1; then echo "conda not found: set CONDA_SH in slurm/common.sh"; exit 1; fi
+set +u; source "$(conda info --base)/etc/profile.d/conda.sh"; set -u
 export RG_NCPUS="${SLURM_CPUS_PER_TASK:-$(nproc)}"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1   # joblib parallelises across patients/folds
 export HF_HOME="$REPO/models_cache/hf" TORCH_HOME="$REPO/models_cache/torch"
