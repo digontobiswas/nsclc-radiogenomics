@@ -38,7 +38,7 @@ import requests
 from rg.utils import get_logger, load_config
 
 log = get_logger("download")
-UA = {"User-Agent": "nsclc-radiogenomics-research/1.0"}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) nsclc-radiogenomics-research/1.0"}
 
 
 def http_get(url: str, *, stream=False, timeout=(20, 120), retries=4, params=None):
@@ -57,23 +57,54 @@ def http_get(url: str, *, stream=False, timeout=(20, 120), retries=4, params=Non
     raise last  # type: ignore[misc]
 
 
-COLLECTION_PAGE = "https://www.cancerimagingarchive.net/collection/nsclc-radiogenomics/"
+SOURCE_PAGES = [
+    "https://www.cancerimagingarchive.net/collection/nsclc-radiogenomics/",
+    "https://wiki.cancerimagingarchive.net/exportword?pageId=28672347",
+    "https://wiki.cancerimagingarchive.net/display/Public/NSCLC+Radiogenomics",
+    "https://wiki.cancerimagingarchive.net/pages/viewpageattachments.action?pageId=28672347",
+]
+BROWSER_UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
 
 
 def discover_links() -> dict[str, list[str]]:
-    """Read the TCIA collection page and pick out the clinical CSV and AIM zip links."""
+    """Read the TCIA collection / wiki pages and pick out the clinical CSV and AIM zip links
+    (absolute or relative hrefs)."""
     import re
+    from html import unescape
+    from urllib.parse import urljoin
 
-    try:
-        html = http_get(COLLECTION_PAGE, timeout=(15, 45), retries=2).text
-    except Exception as e:
-        log.warning("Could not read the TCIA collection page (%s)", e)
-        return {"clinical": [], "aim": []}
-    links = set(re.findall(r"https?://[^\"'\s<>]+", html))
-    clinical = sorted(l for l in links if l.lower().endswith(".csv"))
-    aim = sorted(l for l in links if l.lower().endswith(".zip") and "aim" in l.lower())
-    log.info("Collection page links: clinical %s, AIM %s", clinical, aim)
+    clinical, aim = [], []
+    for page in SOURCE_PAGES:
+        try:
+            r = requests.get(page, headers=BROWSER_UA, timeout=(15, 45))
+            log.info("Page %s -> HTTP %s, %d bytes", page, r.status_code, len(r.content))
+            if r.status_code != 200:
+                continue
+        except requests.RequestException as e:
+            log.warning("Could not read %s (%s)", page, e)
+            continue
+        hrefs = re.findall(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", r.text) + re.findall(r"https?://[^\"'\s<>]+", r.text)
+        for h in hrefs:
+            u = urljoin(page, unescape(h)).split("#")[0]
+            low = u.lower().split("?")[0]
+            if low.endswith(".csv") and u not in clinical:
+                clinical.append(u)
+            if low.endswith(".zip") and "aim" in low and u not in aim:
+                aim.append(u)
+    # prefer files that look like the clinical/data-labels table
+    clinical.sort(key=lambda u: (0 if ("radiogenomic" in u.lower() or "clinical" in u.lower()) else 1, u))
+    log.info("Found clinical CSV candidates: %s", clinical)
+    log.info("Found AIM zip candidates: %s", aim)
     return {"clinical": clinical, "aim": aim}
+
+
+def valid_clinical(path: Path) -> bool:
+    try:
+        df = pd.read_csv(path, nrows=5)
+        cols = " ".join(map(str, df.columns)).lower()
+        return "egfr" in cols or "case id" in cols or "recurrence" in cols
+    except Exception:
+        return False
 
 
 def list_series(cfg) -> pd.DataFrame:
@@ -206,6 +237,7 @@ def main():
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--dry-run", action="store_true", help="list series and sizes, download nothing")
     ap.add_argument("--skip-images", action="store_true")
+    ap.add_argument("--only-clinical", action="store_true", help="fetch the clinical CSV (and AIM) and stop")
     ap.add_argument("--prefetch-models", action="store_true")
     ap.add_argument("--max-patients", type=int, default=None, help="debug: limit number of segmented CTs")
     args = ap.parse_args()
@@ -224,7 +256,14 @@ def main():
         clin_dir.mkdir(parents=True, exist_ok=True)
         found = discover_links()
         if not list(clin_dir.glob("*.csv")):
-            if not fetch_first(found["clinical"] + cfg["data"]["clinical_urls"], clin_dir / "clinical.csv", "Clinical CSV"):
+            dest = clin_dir / "clinical.csv"
+            ok = False
+            for url in found["clinical"] + cfg["data"]["clinical_urls"]:
+                if fetch_first([url], dest, "Clinical CSV") and valid_clinical(dest):
+                    ok = True
+                    break
+                dest.unlink(missing_ok=True)
+            if not ok:
                 log.error("Clinical CSV not downloaded. Get it from the TCIA collection page "
                           "(https://www.cancerimagingarchive.net/collection/nsclc-radiogenomics/, Data Access -> "
                           "Clinical Data) and put it in %s", clin_dir)
@@ -238,6 +277,10 @@ def main():
                     zf.extractall(raw / "aim")
             except zipfile.BadZipFile:
                 log.warning("AIM file is not a zip; ignored")
+        if args.only_clinical:
+            n = len(list(clin_dir.glob("*.csv")))
+            log.info("Clinical CSV files in %s: %d", clin_dir, n)
+            return 0 if n else 1
 
     if args.prefetch_models and not args.dry_run:
         prefetch_models(cfg)

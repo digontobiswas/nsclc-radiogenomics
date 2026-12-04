@@ -78,13 +78,22 @@ def main():
     pairs_path = raw / "seg_ct_pairs.csv"
     if pairs_path.exists():
         pairs = pd.read_csv(pairs_path, dtype=str)
+        prev = None
+        if (proc / "imaging_meta.csv").exists():
+            prev = pd.read_csv(proc / "imaging_meta.csv", index_col=0)
+            done = [normalise_pid(p) in prev.index and bool(prev.loc[normalise_pid(p), "ok"])
+                    and (out_dir / f"{normalise_pid(p)}_mask.nii.gz").exists() for p in pairs["PatientID"]]
+            log.info("%d/%d pairs already converted; skipping them", sum(done), len(pairs))
+            pairs = pairs[[not d for d in done]]
         jobs = args.jobs or n_cpus()
         log.info("Converting %d CT/SEG pairs with %d workers", len(pairs), jobs)
         res = Parallel(n_jobs=jobs, verbose=5)(
             delayed(process_one)(r, raw, out_dir, tuple(cfg["preprocess"]["spacing_mm"]),
                                  cfg["preprocess"]["keep_largest_component"], args.cleanup_dicom)
             for _, r in pairs.iterrows())
-        meta = pd.DataFrame(res).set_index("pid")
+        meta = pd.DataFrame(res).set_index("pid") if res else pd.DataFrame(columns=["ok"])
+        if prev is not None:
+            meta = pd.concat([prev[~prev.index.isin(meta.index)], meta])
         meta.to_csv(proc / "imaging_meta.csv")
         bad = meta[~meta["ok"].astype(bool)]
         log.info("Imaging OK: %d, failed: %d", int(meta["ok"].astype(bool).sum()), len(bad))
