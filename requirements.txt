@@ -22,6 +22,5 @@ open_clip_torch>=2.23
 transformers>=4.36
 huggingface_hub>=0.20
 shap>=0.44
-tcia_utils>=1.5
 tabulate
 # FMCIB is installed in its own env by slurm/setup_env.sh (pinned deps clash with the main env)

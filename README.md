@@ -88,7 +88,7 @@ If your HPC uses modules, first check `module avail` and edit the `MODULES=` lin
 bash slurm/setup_env.sh
 ```
 
-This creates `nsclc-rg` (main) and `nsclc-fmcib` (optional FMCIB model in its own environment
+This creates two bare Python 3.10 conda environments and fills them with pip (no heavy conda solve): `nsclc-rg` (main) and `nsclc-fmcib` (optional FMCIB model in its own environment
 because its pinned dependencies clash). If you have no conda, install Miniforge in your home folder
 first: `wget https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh && bash Miniforge3-Linux-x86_64.sh -b`.
 
