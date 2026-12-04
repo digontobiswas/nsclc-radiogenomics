@@ -41,7 +41,8 @@ log = get_logger("download")
 UA = {"User-Agent": "nsclc-radiogenomics-research/1.0"}
 
 
-def http_get(url: str, *, stream=False, timeout=120, retries=4, params=None):
+def http_get(url: str, *, stream=False, timeout=(20, 120), retries=4, params=None):
+    """GET with (connect, read) timeouts so a dead host can never hang the script."""
     last = None
     for attempt in range(retries):
         try:
@@ -51,8 +52,28 @@ def http_get(url: str, *, stream=False, timeout=120, retries=4, params=None):
             last = RuntimeError(f"HTTP {r.status_code} for {r.url}")
         except requests.RequestException as e:  # network hiccup
             last = e
-        time.sleep(2 ** attempt * 3)
+        if attempt < retries - 1:
+            time.sleep(min(30, 2 ** attempt * 3))
     raise last  # type: ignore[misc]
+
+
+COLLECTION_PAGE = "https://www.cancerimagingarchive.net/collection/nsclc-radiogenomics/"
+
+
+def discover_links() -> dict[str, list[str]]:
+    """Read the TCIA collection page and pick out the clinical CSV and AIM zip links."""
+    import re
+
+    try:
+        html = http_get(COLLECTION_PAGE, timeout=(15, 45), retries=2).text
+    except Exception as e:
+        log.warning("Could not read the TCIA collection page (%s)", e)
+        return {"clinical": [], "aim": []}
+    links = set(re.findall(r"https?://[^\"'\s<>]+", html))
+    clinical = sorted(l for l in links if l.lower().endswith(".csv"))
+    aim = sorted(l for l in links if l.lower().endswith(".zip") and "aim" in l.lower())
+    log.info("Collection page links: clinical %s, AIM %s", clinical, aim)
+    return {"clinical": clinical, "aim": aim}
 
 
 def list_series(cfg) -> pd.DataFrame:
@@ -72,13 +93,17 @@ def list_series(cfg) -> pd.DataFrame:
 
 
 def download_series(cfg, uid: str, out_dir: Path) -> tuple[str, bool, str]:
+    """Download one series zip (read timeout 10 min per chunk) and unpack it."""
     target = out_dir / uid
     if target.exists() and any(target.glob("*.dcm")):
         return uid, True, "cached"
     api = cfg["data"]["nbia_api"]
     try:
-        r = http_get(f"{api}/getImage", params={"SeriesInstanceUID": uid}, stream=True, timeout=600)
-        buf = io.BytesIO(r.content)
+        r = http_get(f"{api}/getImage", params={"SeriesInstanceUID": uid}, stream=True, timeout=(30, 600))
+        buf = io.BytesIO()
+        for chunk in r.iter_content(1 << 20):
+            buf.write(chunk)
+        buf.seek(0)
         tmp = out_dir / (uid + ".partial")
         if tmp.exists():
             shutil.rmtree(tmp)
@@ -137,8 +162,9 @@ def fetch_first(urls: list[str], dest: Path, what: str) -> bool:
         log.info("%s already present: %s", what, dest)
         return True
     for url in urls:
+        log.info("%s: trying %s", what, url)
         try:
-            r = http_get(url, timeout=300, retries=2)
+            r = http_get(url, timeout=(15, 120), retries=2)
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(r.content)
             log.info("%s downloaded from %s (%.1f kB)", what, url, len(r.content) / 1024)
@@ -196,8 +222,9 @@ def main():
             log.error("RNA-seq download failed")
         clin_dir = raw / "clinical"
         clin_dir.mkdir(parents=True, exist_ok=True)
+        found = discover_links()
         if not list(clin_dir.glob("*.csv")):
-            if not fetch_first(cfg["data"]["clinical_urls"], clin_dir / "clinical.csv", "Clinical CSV"):
+            if not fetch_first(found["clinical"] + cfg["data"]["clinical_urls"], clin_dir / "clinical.csv", "Clinical CSV"):
                 log.error("Clinical CSV not downloaded. Get it from the TCIA collection page "
                           "(https://www.cancerimagingarchive.net/collection/nsclc-radiogenomics/, Data Access -> "
                           "Clinical Data) and put it in %s", clin_dir)
@@ -205,7 +232,7 @@ def main():
         fetch_first(cfg["data"]["hallmark_gmt_urls"], gmt, "Hallmark GMT")
         fetch_first([cfg["data"]["mcpcounter_genes_url"]], raw / "genesets" / "mcpcounter_genes.txt", "MCP-counter markers")
         aim_zip = raw / "aim" / "aim.zip"
-        if fetch_first(cfg["data"]["aim_urls"], aim_zip, "AIM annotations (optional)"):
+        if fetch_first(found["aim"] + cfg["data"]["aim_urls"], aim_zip, "AIM annotations (optional)"):
             try:
                 with zipfile.ZipFile(aim_zip) as zf:
                     zf.extractall(raw / "aim")
@@ -225,6 +252,7 @@ def main():
     seg = series[series["Modality"] == "SEG"]
     log.info("SEG series: %d (patients: %d)", len(seg), seg["PatientID"].nunique())
 
+    log.info("Step: imaging (SEG first, then the referenced CT series)")
     if args.dry_run:
         size_col = "FileSize" if "FileSize" in series else None
         if size_col:
@@ -238,10 +266,12 @@ def main():
     seg_dir.mkdir(exist_ok=True)
     with ThreadPoolExecutor(args.workers) as ex:
         futs = [ex.submit(download_series, cfg, uid, seg_dir) for uid in seg["SeriesInstanceUID"]]
-        for f in as_completed(futs):
+        for n, f in enumerate(as_completed(futs), 1):
             uid, ok, msg = f.result()
             if not ok:
                 log.warning("SEG %s failed: %s", uid, msg)
+            if n % 10 == 0 or n == len(futs):
+                log.info("SEG %d/%d done", n, len(futs))
 
     refs = pd.DataFrame([r for d in sorted(seg_dir.iterdir()) if d.is_dir() for r in [seg_reference(d)] if r])
     # Fallback for SEGs without ReferencedSeriesSequence: largest CT series of the same study.
@@ -270,8 +300,7 @@ def main():
             if not ok:
                 failed.append(uid)
                 log.warning("CT %s failed: %s", uid, msg)
-            if n % 10 == 0:
-                log.info("CT %d/%d done", n, len(futs))
+            log.info("CT %d/%d %s (%s)", n, len(futs), "ok" if ok else "FAILED", msg if not ok else uid[-12:])
     if failed:
         log.error("%d CT series failed. Re-run the script (cached series are skipped) or use the manifest "
                   "%s with the NBIA Data Retriever.", len(failed), raw / "segmented_ct.tcia")
