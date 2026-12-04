@@ -1,0 +1,65 @@
+# Central configuration for the NSCLC radiogenomics pipeline.
+# Paths are relative to the repository root unless absolute.
+
+paths:
+  raw: data/raw                 # downloaded DICOM / GEO / clinical files
+  processed: data/processed     # NIfTI volumes, masks, cohort tables
+  features: results/features    # one CSV per feature set (rows = patients)
+  results: results              # tables, metrics, predictions
+  figures: results/figures
+  models_cache: models_cache    # pretrained weights (HF_HOME / TORCH_HOME point here)
+
+data:
+  tcia_collection: "NSCLC Radiogenomics"
+  nbia_api: "https://services.cancerimagingarchive.net/nbia-api/services/v1"
+  geo_rnaseq_url: "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE103nnn/GSE103584/suppl/GSE103584_R01_NSCLC_RNAseq.txt.gz"
+  # The clinical CSV is linked from the TCIA collection page (Data Access -> Clinical Data).
+  # The downloader tries these in order; if all fail, place the CSV in data/raw/clinical/ by hand.
+  clinical_urls:
+    - "https://www.cancerimagingarchive.net/wp-content/uploads/NSCLCR01Radiogenomic_DATA_LABELS_2018-05-22_1500-shifted.csv"
+    - "https://wiki.cancerimagingarchive.net/download/attachments/28672347/NSCLCR01Radiogenomic_DATA_LABELS_2018-05-22_1500-shifted.csv"
+  # AIM semantic annotations (radiologist-scored features). Optional.
+  aim_urls:
+    - "https://www.cancerimagingarchive.net/wp-content/uploads/NSCLC-Radiogenomics-AIM-annotations.zip"
+  mcpcounter_genes_url: "https://raw.githubusercontent.com/ebecht/MCPcounter/master/Signatures/genes.txt"
+  hallmark_gmt_urls:
+    - "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Hs/h.all.v2023.2.Hs.symbols.gmt"
+    - "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=MSigDB_Hallmark_2020"
+
+preprocess:
+  spacing_mm: [1.0, 1.0, 1.0]
+  keep_largest_component: true
+
+features:
+  radiomics:
+    bin_width: 25
+    wavelet: true
+    log_sigma: [1.0, 2.0, 3.0]
+    stability: true            # re-extract on eroded/dilated masks for ICC filtering
+    icc_threshold: 0.75
+  deep2d:
+    n_slices: 3                # largest-area axial slices, embeddings mean-pooled
+    ablation_slices: [1, 3, 5]
+    context_margin: 1.5        # crop = bbox * margin (square), at least min_crop_mm
+    min_crop_mm: 32
+    window: [-1350, 150]       # lung window (HU) mapped to 0..255
+  fmcib:
+    cube_mm: 50
+    hu_range: [-1024, 2048]
+  biomedclip:
+    hf_id: "hf-hub:microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+
+omics:
+  min_expr_fraction: 0.2       # keep genes expressed (>0) in at least 20% of samples
+  ssgsea_alpha: 0.25
+
+modelling:
+  seed: 2026
+  outer_folds: 5
+  repeats: 10                  # repeated stratified CV
+  inner_folds: 5               # nested hyperparameter tuning
+  n_bootstrap: 2000
+  corr_threshold: 0.9          # drop one of each pair with |r| > threshold (inside folds)
+  pca_variance: 0.90           # PCA on high-dimensional deep embeddings (inside folds)
+  survival_horizons_days: [730, 1095, 1825]   # 2, 3, 5 years
+  fdr_alpha: 0.05

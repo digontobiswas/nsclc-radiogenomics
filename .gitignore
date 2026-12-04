@@ -1,0 +1,12 @@
+data/
+models_cache/
+logs/*.out
+logs/*.err
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.nii.gz
+# results are pushed back from the HPC, except bulky intermediates:
+results/features/*_slices/
+results/**/*.npy
+.venv/

@@ -1,0 +1,27 @@
+# pip alternative to environment.yml (CPU-only). Install torch first:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+numpy<2.0
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3,<1.6
+scikit-survival>=0.22
+lifelines>=0.27
+statsmodels>=0.14
+SimpleITK>=2.3
+pydicom>=2.4
+nibabel>=5.0
+matplotlib>=3.7
+seaborn>=0.13
+pyyaml
+requests
+joblib
+tqdm
+versioneer
+# then: pip install --no-build-isolation pyradiomics   (needs gcc; numpy must already be installed)
+open_clip_torch>=2.23
+transformers>=4.36
+huggingface_hub>=0.20
+shap>=0.44
+tcia_utils>=1.5
+tabulate
+# FMCIB is installed in its own env by slurm/setup_env.sh (pinned deps clash with the main env)
