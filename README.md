@@ -70,7 +70,7 @@ in `.gitignore`, so no data are uploaded.
 
 ```bash
 ssh <you>@<hpc-login-node>
-cd /scratch/$USER                   # PARAM Shakti: jobs MUST be submitted from /scratch/$USER (not /home); ~30 GB
+cd $SCRATCH                         # PARAM Shakti: jobs MUST be submitted from scratch (/scratch/scratchNN/$USER), not /home
 git clone https://github.com/<your-user>/nsclc-radiogenomics.git
 cd nsclc-radiogenomics
 ```
