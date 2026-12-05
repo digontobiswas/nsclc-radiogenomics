@@ -30,7 +30,7 @@ from sklearn.preprocessing import StandardScaler  # noqa: E402
 from rg import stats as S  # noqa: E402
 from rg.analysis import cohort_index, load_all, summarise_clf, write_json  # noqa: E402
 from rg.modelling import CoxnetCV, CorrFilter, SurvPipeline, cv_classify, cv_survival, make_learner  # noqa: E402
-from rg.utils import get_logger, load_config, n_cpus, seed_everything  # noqa: E402
+from rg.utils import disk_cache, get_logger, load_config, n_cpus, seed_everything  # noqa: E402
 
 log = get_logger("shap")
 
@@ -110,12 +110,13 @@ def main():
     X, colmap = interp_features(blocks, codes, idx)
     ev, tm = labels.loc[idx, "rfs_event"].astype(int).values, labels.loc[idx, "rfs_days"].astype(float).values
     fac = lambda s: SurvPipeline(interp_pre(colmap, cfg), CoxnetCV(l1_ratio=0.5, seed=s))  # noqa: E731
-    risk, _, _ = cv_survival(fac, X, ev, tm, cfg, repeats=args.repeats, n_jobs=jobs)
+    risk, _, _ = disk_cache("x_rfs_cv", (X, ev, tm, args.repeats, cfg["modelling"]),
+                            lambda: cv_survival(fac, X, ev, tm, cfg, repeats=args.repeats, n_jobs=jobs))
     rm = np.nanmean(risk, 0)
     summary["rfs_interpretable_model"] = {"blocks": codes, "n": len(idx), "n_features": X.shape[1],
                                           "harrell_c": S.bootstrap_ci(S.harrell_c, ev, tm, rm, n_boot=1000)}
     model = fac(seed).fit(X, S.surv_array(ev, tm))
-    sv_rfs = shap_values(model.predict, X, seed)
+    sv_rfs = disk_cache("x_rfs_shap", (X, ev, tm, seed, cfg["modelling"]), lambda: shap_values(model.predict, X, seed))
     sv_rfs.to_csv(out / "shap_rfs.csv")
     blk_rfs = sv_rfs.abs().mean().groupby(lambda c: c[0]).sum()
     summary["rfs_shap_block_share"] = (blk_rfs / blk_rfs.sum()).to_dict()
@@ -127,10 +128,12 @@ def main():
     Xe, cm_e = interp_features(blocks, codes_e, idx_e)
     ye = labels.loc[idx_e, "egfr"].astype(int).values
     fac_e = lambda s: Pipeline([("pre", interp_pre(cm_e, cfg)), ("clf", make_learner("lr", cfg, s))])  # noqa: E731
-    oof = cv_classify(fac_e, Xe, ye, cfg, repeats=args.repeats, n_jobs=jobs)
+    oof = disk_cache("x_egfr_cv", (Xe, ye, args.repeats, cfg["modelling"]),
+                     lambda: cv_classify(fac_e, Xe, ye, cfg, repeats=args.repeats, n_jobs=jobs))
     summary["egfr_interpretable_model"] = {"blocks": codes_e, "n": len(idx_e), **summarise_clf(ye, oof, n_boot=1000)}
     me = fac_e(seed).fit(Xe, ye)
-    sv_e = shap_values(lambda d: me.predict_proba(d)[:, 1], Xe, seed)
+    sv_e = disk_cache("x_egfr_shap", (Xe, ye, seed, cfg["modelling"]),
+                      lambda: shap_values(lambda d: me.predict_proba(d)[:, 1], Xe, seed))
     sv_e.to_csv(out / "shap_egfr.csv")
     blk_e = sv_e.abs().mean().groupby(lambda c: c[0]).sum()
     summary["egfr_shap_block_share"] = (blk_e / blk_e.sum()).to_dict()
