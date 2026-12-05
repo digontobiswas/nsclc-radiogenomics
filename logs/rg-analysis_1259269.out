@@ -1,0 +1,110 @@
+==========================================
+SLURM_CLUSTER_NAME = param-shakti
+SLURM_JOB_ACCOUNT = biswabandhurj
+SLURM_JOB_ID = 1259269
+SLURM_JOB_NAME = rg-analysis
+SLURM_JOB_NODELIST = cn039
+SLURM_JOB_USER = biswabandhurj
+SLURM_JOB_UID = 8519
+SLURM_JOB_PARTITION = shared
+SLURM_TASK_PID = 335694
+SLURM_SUBMIT_DIR = /home/biswabandhurj/nsclc-radiogenomics
+SLURM_CPUS_ON_NODE = 32
+SLURM_NTASKS = 
+SLURM_TASK_PID = 335694
+==========================================
+[Sat Dec  5 13:16:28 IST 2026] host=cn039 cpus=32 repo=/home/biswabandhurj/nsclc-radiogenomics
+[skip] python scripts/04_omics_clinical.py (results/features/G_pathways.csv exists)
+[skip] python scripts/05_concepts_radiogenomics.py (results/aim1/aim1_summary.json exists)
+[run ] python scripts/06_egfr.py --n-perm 200  (13:16:28)
+13:16:58 [INFO] analysis: Blocks available: {'R': (144, 373), 'F': (144, 4096), 'V': (144, 512), 'T': (144, 13), 'C': (144, 2048), 'G': (130, 60), 'K': (211, 4)}
+13:16:58 [INFO] egfr: EGFR core cohort: n=94, mutant=18
+13:17:04 [INFO] runner: K                            lr   early  AUC 0.692 (0.566-0.817)
+13:17:07 [INFO] runner: K                            rf   early  AUC 0.640 (0.511-0.768)
+13:17:10 [INFO] runner: K                            svm  early  AUC 0.572 (0.436-0.709)
+13:17:13 [INFO] runner: R                            lr   early  AUC 0.589 (0.436-0.743)
+13:17:16 [INFO] runner: R                            rf   early  AUC 0.575 (0.409-0.742)
+13:17:19 [INFO] runner: R                            svm  early  AUC 0.460 (0.310-0.609)
+13:17:22 [INFO] runner: F                            lr   early  AUC 0.499 (0.343-0.655)
+13:17:25 [INFO] runner: F                            rf   early  AUC 0.410 (0.263-0.557)
+13:17:28 [INFO] runner: F                            svm  early  AUC 0.425 (0.267-0.582)
+13:17:31 [INFO] runner: C                            lr   early  AUC 0.546 (0.376-0.716)
+13:17:34 [INFO] runner: C                            rf   early  AUC 0.546 (0.363-0.729)
+13:17:37 [INFO] runner: C                            svm  early  AUC 0.521 (0.361-0.681)
+13:17:40 [INFO] runner: V                            lr   early  AUC 0.571 (0.424-0.718)
+13:17:43 [INFO] runner: V                            rf   early  AUC 0.574 (0.435-0.713)
+13:17:46 [INFO] runner: V                            svm  early  AUC 0.534 (0.394-0.674)
+13:17:49 [INFO] runner: T                            lr   early  AUC 0.425 (0.258-0.593)
+13:17:52 [INFO] runner: T                            rf   early  AUC 0.420 (0.260-0.579)
+13:17:55 [INFO] runner: T                            svm  early  AUC 0.430 (0.272-0.587)
+13:17:58 [INFO] runner: G                            lr   early  AUC 0.877 (0.792-0.963)
+13:18:01 [INFO] runner: G                            rf   early  AUC 0.850 (0.724-0.976)
+13:18:04 [INFO] runner: G                            svm  early  AUC 0.849 (0.733-0.966)
+13:18:07 [INFO] runner: V+T                          lr   early  AUC 0.556 (0.401-0.711)
+13:18:10 [INFO] runner: V+T                          rf   early  AUC 0.519 (0.374-0.664)
+13:18:13 [INFO] runner: V+T                          svm  early  AUC 0.499 (0.356-0.642)
+13:18:16 [INFO] runner: VO_imaging                   lr   early  AUC 0.542 (0.380-0.704)
+13:18:19 [INFO] runner: VO_imaging                   rf   early  AUC 0.518 (0.362-0.675)
+13:18:22 [INFO] runner: VO_imaging                   svm  early  AUC 0.477 (0.325-0.629)
+13:18:25 [INFO] runner: VL_imaging                   lr   early  AUC 0.498 (0.345-0.651)
+13:18:28 [INFO] runner: VL_imaging                   rf   early  AUC 0.491 (0.338-0.645)
+13:18:31 [INFO] runner: VL_imaging                   svm  early  AUC 0.433 (0.272-0.595)
+13:18:34 [INFO] runner: VO_full                      lr   early  AUC 0.830 (0.722-0.937)
+13:18:37 [INFO] runner: VO_full                      rf   early  AUC 0.819 (0.677-0.961)
+13:18:40 [INFO] runner: VO_full                      svm  early  AUC 0.751 (0.615-0.886)
+13:18:43 [INFO] runner: VL_full                      lr   early  AUC 0.836 (0.729-0.943)
+13:18:46 [INFO] runner: VL_full                      rf   early  AUC 0.798 (0.658-0.937)
+13:18:49 [INFO] runner: VL_full                      svm  early  AUC 0.687 (0.535-0.840)
+13:18:52 [INFO] runner: VO_imaging                   lr   vote   AUC 0.543 (0.383-0.704)
+13:19:39 [INFO] runner: VO_imaging                   lr   stack  AUC 0.566 (0.415-0.717)
+13:19:41 [INFO] runner: VL_imaging                   lr   vote   AUC 0.520 (0.378-0.663)
+13:20:32 [INFO] runner: VL_imaging                   lr   stack  AUC 0.487 (0.346-0.628)
+13:20:35 [INFO] runner: VO_full                      lr   vote   AUC 0.800 (0.680-0.919)
+13:21:26 [INFO] runner: VO_full                      lr   stack  AUC 0.851 (0.738-0.964)
+13:21:29 [INFO] runner: VL_full                      lr   vote   AUC 0.757 (0.629-0.884)
+13:22:25 [INFO] runner: VL_full                      lr   stack  AUC 0.849 (0.737-0.960)
+13:23:12 [INFO] runner: VL_full-minus-R              lr   early  AUC 0.840 (0.744-0.936)
+13:23:20 [INFO] runner: VL_full-minus-F              lr   early  AUC 0.844 (0.741-0.947)
+13:23:29 [INFO] runner: VL_full-minus-V              lr   early  AUC 0.836 (0.729-0.943)
+13:23:37 [INFO] runner: VL_full-minus-T              lr   early  AUC 0.838 (0.732-0.944)
+13:23:46 [INFO] runner: VL_full-minus-G              lr   early  AUC 0.581 (0.439-0.724)
+13:23:54 [INFO] runner: VL_full-minus-K              lr   early  AUC 0.848 (0.743-0.952)
+13:24:05 [INFO] runner: V@V_k1                       lr   early  AUC 0.474 (0.311-0.636)
+13:24:14 [INFO] runner: V@V_k5                       lr   early  AUC 0.588 (0.441-0.735)
+13:24:22 [INFO] runner: C@C_k1                       lr   early  AUC 0.534 (0.382-0.687)
+13:24:31 [INFO] runner: C@C_k5                       lr   early  AUC 0.535 (0.361-0.709)
+13:24:39 [INFO] runner: T@T_single_prompt            lr   early  AUC 0.604 (0.466-0.742)
+13:24:48 [INFO] runner: G@G_zscore                   lr   early  AUC 0.859 (0.764-0.954)
+13:24:56 [INFO] runner: V@V_erode                    lr   early  AUC 0.512 (0.352-0.671)
+13:25:04 [INFO] runner: V@V_dilate                   lr   early  AUC 0.604 (0.451-0.756)
+13:25:13 [INFO] runner: C@C_erode                    lr   early  AUC 0.519 (0.359-0.679)
+13:25:21 [INFO] runner: C@C_dilate                   lr   early  AUC 0.536 (0.364-0.708)
+13:25:30 [INFO] runner: T@T_erode                    lr   early  AUC 0.445 (0.295-0.595)
+13:25:38 [INFO] runner: T@T_dilate                   lr   early  AUC 0.425 (0.274-0.577)
+13:25:47 [INFO] runner: F@F_shift+                   lr   early  AUC 0.461 (0.298-0.625)
+13:25:55 [INFO] runner: F@F_shift-                   lr   early  AUC 0.550 (0.397-0.704)
+13:26:04 [INFO] egfr: EGFR analysis done.
+[run ] python scripts/07_survival.py --n-perm 200  (13:26:06)
+13:26:10 [INFO] analysis: Blocks available: {'R': (144, 373), 'F': (144, 4096), 'V': (144, 512), 'T': (144, 13), 'C': (144, 2048), 'G': (130, 60), 'K': (211, 4)}
+13:26:10 [INFO] rfs: RFS cohort: n=117 events=53 median follow-up 1149 d
+13:26:15 [INFO] runner: K                            early  C 0.499 (0.413-0.582) IBS 0.223
+13:26:19 [INFO] runner: R                            early  C 0.486 (0.394-0.578) IBS 0.228
+13:26:23 [INFO] runner: F                            early  C 0.519 (0.442-0.602) IBS 0.233
+13:26:27 [INFO] runner: C                            early  C 0.550 (0.467-0.633) IBS 0.224
+13:26:31 [INFO] runner: V                            early  C 0.510 (0.428-0.593) IBS 0.233
+13:26:35 [INFO] runner: T                            early  C 0.467 (0.378-0.550) IBS 0.236
+13:26:40 [INFO] runner: G                            early  C 0.608 (0.525-0.685) IBS 0.225
+13:26:43 [INFO] runner: V+T                          early  C 0.516 (0.432-0.602) IBS 0.237
+13:26:47 [INFO] runner: VO_imaging                   early  C 0.485 (0.408-0.564) IBS 0.241
+13:26:51 [INFO] runner: VL_imaging                   early  C 0.489 (0.408-0.568) IBS 0.260
+13:26:55 [INFO] runner: VO_full                      early  C 0.546 (0.459-0.635) IBS 0.236
+13:26:59 [INFO] runner: VL_full                      early  C 0.529 (0.445-0.614) IBS 0.240
+13:27:03 [INFO] runner: K+G                          early  C 0.598 (0.514-0.676) IBS 0.225
+13:27:07 [INFO] runner: VO_imaging                   late   C 0.517 (0.434-0.602) IBS 0.233
+13:27:53 [INFO] runner: VO_imaging                   stack  C 0.516 (0.438-0.600) IBS 0.233
+13:27:57 [INFO] runner: VL_imaging                   late   C 0.517 (0.439-0.593) IBS 0.247
+13:28:44 [INFO] runner: VL_imaging                   stack  C 0.487 (0.409-0.568) IBS 0.240
+13:28:49 [INFO] runner: VO_full                      late   C 0.558 (0.473-0.641) IBS 0.237
+13:29:36 [INFO] runner: VO_full                      stack  C 0.558 (0.474-0.637) IBS 0.236
+13:29:40 [INFO] runner: VL_full                      late   C 0.548 (0.470-0.625) IBS 0.247
+slurmstepd: error: *** JOB 1259269 ON cn039 CANCELLED AT 2026-12-05T13:30:01 ***

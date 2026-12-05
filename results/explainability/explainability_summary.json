@@ -1,0 +1,83 @@
+{
+  "rfs_interpretable_model": {
+    "blocks": [
+      "R",
+      "T",
+      "G",
+      "K"
+    ],
+    "n": 117,
+    "n_features": 120,
+    "harrell_c": [
+      0.5866989117291415,
+      0.5003620886055072,
+      0.6692789133218391
+    ]
+  },
+  "rfs_shap_block_share": {
+    "G": 0.735582851380281,
+    "K": 0.029403886134840386,
+    "R": 0.14086506140501667,
+    "T": 0.09414820107986183
+  },
+  "rfs_top_features": {
+    "G_G2M_CHECKPOINT": 1.0445676188356343,
+    "G_KRAS_SIGNALING_DN": 0.5352858995304886,
+    "G_MCP_CD8_T_CELLS": 0.4484198995514014,
+    "G_BILE_ACID_METABOLISM": 0.42095791276047273,
+    "G_SPERMATOGENESIS": 0.4191433998276341,
+    "G_MITOTIC_SPINDLE": 0.359184696957642,
+    "R_shape_Sphericity": 0.32169708767123134,
+    "G_MCP_NK_CELLS": 0.3033788618176677,
+    "G_HYPOXIA": 0.3000286835450082,
+    "G_ANDROGEN_RESPONSE": 0.2878292799489192,
+    "G_PROTEIN_SECRETION": 0.2798842272742259,
+    "G_NOTCH_SIGNALING": 0.2652917921166346,
+    "G_TGF_BETA_SIGNALING": 0.24808650728948642,
+    "G_CHOLESTEROL_HOMEOSTASIS": 0.24280897245979352,
+    "G_APICAL_SURFACE": 0.19127614904557227
+  },
+  "egfr_interpretable_model": {
+    "blocks": [
+      "R",
+      "T",
+      "K"
+    ],
+    "n": 117,
+    "auc_mean_repeats": 0.48034227567067533,
+    "auc_sd_repeats": 0.03514594122910243,
+    "auc_pooled": 0.49814986123959304,
+    "auc_delong_lo": 0.36951540111985826,
+    "auc_delong_hi": 0.6267843213593278,
+    "auc_boot_lo": 0.37462997224791866,
+    "auc_boot_hi": 0.6198080481036078,
+    "auprc": 0.19838088800156112,
+    "balanced_acc@0.5": 0.4814986123959297,
+    "cal_intercept": -1.179346504039495,
+    "cal_slope": -0.06418186381554185,
+    "brier": 0.24385769264629886,
+    "ece": 0.20692708015954334
+  },
+  "egfr_shap_block_share": {
+    "K": 0.146455379736617,
+    "R": 0.42229011252779575,
+    "T": 0.43125450773558727
+  },
+  "egfr_top_features": {
+    "R_shape_Maximum3DDiameter": 0.16224656295088455,
+    "T_spiculation": 0.12000223380659875,
+    "R_shape_Flatness": 0.11566685723168785,
+    "K_adeno": 0.10364541262755206,
+    "T_calcification": 0.10127129377973912,
+    "R_glrlm_RunLengthNonUniformity": 0.08430960731897713,
+    "T_malignancy": 0.08033357013315395,
+    "R_shape_Elongation": 0.05981661254097224,
+    "T_lobulation": 0.05935930166821276,
+    "T_cavitation": 0.05918955648737719,
+    "T_ground_glass": 0.04342754508361057,
+    "R_glszm_HighGrayLevelZoneEmphasis": 0.04288046802678201,
+    "K_age": 0.041337490469467573,
+    "R_firstorder_90Percentile": 0.0411500547267611,
+    "T_necrosis_heterogeneity": 0.037421643587914846
+  }
+}

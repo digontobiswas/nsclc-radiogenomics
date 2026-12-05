@@ -1,0 +1,63 @@
+==========================================
+SLURM_CLUSTER_NAME = param-shakti
+SLURM_JOB_ACCOUNT = biswabandhurj
+SLURM_JOB_ID = 1259281
+SLURM_JOB_NAME = rg-analysis
+SLURM_JOB_NODELIST = cn005
+SLURM_JOB_USER = biswabandhurj
+SLURM_JOB_UID = 8519
+SLURM_JOB_PARTITION = shared
+SLURM_TASK_PID = 92964
+SLURM_SUBMIT_DIR = /home/biswabandhurj/nsclc-radiogenomics
+SLURM_CPUS_ON_NODE = 32
+SLURM_NTASKS = 
+SLURM_TASK_PID = 92964
+==========================================
+[Sat Dec  5 13:46:10 IST 2026] host=cn005 cpus=32 repo=/home/biswabandhurj/nsclc-radiogenomics
+[skip] python scripts/04_omics_clinical.py (results/features/G_pathways.csv exists)
+[skip] python scripts/05_concepts_radiogenomics.py (results/aim1/aim1_summary.json exists)
+[skip] python scripts/06_egfr.py --n-perm 200 (results/egfr/.done_stack_v2 exists)
+[skip] python scripts/07_survival.py --n-perm 200 (results/rfs/.done_stack_v2 exists)
+[run ] python scripts/07_survival.py --endpoint os --n-perm 0 --skip-ablation  (13:46:10)
+13:46:40 [INFO] analysis: Blocks available: {'R': (144, 373), 'F': (144, 4096), 'V': (144, 512), 'T': (144, 13), 'C': (144, 2048), 'G': (130, 60), 'K': (211, 4)}
+13:46:40 [INFO] rfs: OS cohort: n=117 events=41 median follow-up 1378 d
+13:46:44 [INFO] runner: K                            early  C 0.588 (0.494-0.677) IBS 0.179
+13:46:48 [INFO] runner: R                            early  C 0.475 (0.372-0.584) IBS 0.195
+13:46:51 [INFO] runner: F                            early  C 0.598 (0.511-0.684) IBS 0.189
+13:46:55 [INFO] runner: C                            early  C 0.555 (0.474-0.636) IBS 0.194
+13:46:58 [INFO] runner: V                            early  C 0.504 (0.411-0.596) IBS 0.205
+13:47:01 [INFO] runner: T                            early  C 0.386 (0.289-0.479) IBS 0.209
+13:47:05 [INFO] runner: G                            early  C 0.540 (0.435-0.642) IBS 0.202
+13:47:08 [INFO] runner: V+T                          early  C 0.486 (0.390-0.580) IBS 0.210
+13:47:12 [INFO] runner: VO_imaging                   early  C 0.518 (0.422-0.616) IBS 0.202
+13:47:15 [INFO] runner: VL_imaging                   early  C 0.502 (0.403-0.599) IBS 0.207
+13:47:19 [INFO] runner: VO_full                      early  C 0.561 (0.453-0.664) IBS 0.199
+13:47:22 [INFO] runner: VL_full                      early  C 0.535 (0.435-0.633) IBS 0.200
+13:47:25 [INFO] runner: K+G                          early  C 0.540 (0.441-0.636) IBS 0.201
+13:47:29 [INFO] runner: VO_imaging                   late   C 0.556 (0.462-0.654) IBS 0.193
+13:47:33 [INFO] runner: VO_imaging                   stack  C 0.567 (0.474-0.659) IBS 0.191
+13:47:36 [INFO] runner: VL_imaging                   late   C 0.503 (0.409-0.600) IBS 0.217
+13:47:40 [INFO] runner: VL_imaging                   stack  C 0.545 (0.456-0.636) IBS 0.197
+13:47:43 [INFO] runner: VO_full                      late   C 0.596 (0.498-0.694) IBS 0.185
+13:47:46 [INFO] runner: VO_full                      stack  C 0.581 (0.490-0.672) IBS 0.187
+13:47:50 [INFO] runner: VL_full                      late   C 0.558 (0.460-0.653) IBS 0.204
+13:48:43 [INFO] runner: VL_full                      stack  C 0.576 (0.482-0.668) IBS 0.191
+13:49:50 [INFO] rfs: Survival analysis (os) done.
+[run ] python scripts/08_explainability.py  (13:49:52)
+13:49:57 [INFO] analysis: Blocks available: {'R': (144, 373), 'F': (144, 4096), 'V': (144, 512), 'T': (144, 13), 'C': (144, 2048), 'G': (130, 60), 'K': (211, 4)}
+PermutationExplainer explainer:  74%|███████▍  | 87/117 [00:00<?, ?it/s]PermutationExplainer explainer:  77%|███████▋  | 90/117 [00:10<00:01, 19.50it/s]PermutationExplainer explainer:  79%|███████▊  | 92/117 [00:10<00:01, 15.38it/s]PermutationExplainer explainer:  80%|████████  | 94/117 [00:10<00:01, 14.20it/s]PermutationExplainer explainer:  82%|████████▏ | 96/117 [00:10<00:01, 13.64it/s]PermutationExplainer explainer:  84%|████████▍ | 98/117 [00:10<00:01, 13.16it/s]PermutationExplainer explainer:  85%|████████▌ | 100/117 [00:11<00:01, 12.80it/s]PermutationExplainer explainer:  87%|████████▋ | 102/117 [00:11<00:01, 12.79it/s]PermutationExplainer explainer:  89%|████████▉ | 104/117 [00:11<00:01, 12.88it/s]PermutationExplainer explainer:  91%|█████████ | 106/117 [00:11<00:00, 12.93it/s]PermutationExplainer explainer:  92%|█████████▏| 108/117 [00:11<00:00, 12.97it/s]PermutationExplainer explainer:  94%|█████████▍| 110/117 [00:11<00:00, 13.00it/s]PermutationExplainer explainer:  96%|█████████▌| 112/117 [00:11<00:00, 12.95it/s]PermutationExplainer explainer:  97%|█████████▋| 114/117 [00:12<00:00, 12.98it/s]PermutationExplainer explainer:  99%|█████████▉| 116/117 [00:12<00:00, 12.96it/s]PermutationExplainer explainer: 118it [00:12, 12.98it/s]                         PermutationExplainer explainer: 118it [00:12,  2.50it/s]
+13:50:32 [INFO] shap: Explainability done: {'rfs_interpretable_model': {'blocks': ['R', 'T', 'G', 'K'], 'n': 117, 'n_features': 120, 'harrell_c': (0.5866989117291415, 0.5003620886055072, 0.6692789133218391)}, 'rfs_shap_block_share': {'G': 0.735582851380281, 'K': 0.029403886134840386, 'R': 0.14086506140501667, 'T': 0.09414820107986183}, 'egfr_interpretable_model': {'blocks': ['R', 'T', 'K'], 'n': 117, 'auc_mean_repeats': 0.48034227567067533, 'auc_sd_repeats': 0.03514594122910243, 'auc_pooled': 0.49814986123959304, 'auc_delong_lo': 0.36951540111985826, 'auc_delong_hi': 0.6267843213593278, 'auc_boot_lo': 0.37462997224791866, 'auc_boot_hi': 0.6198080481036078, 'auprc': 0.19838088800156112, 'balanced_acc@0.5': 0.4814986123959297, 'cal_intercept': -1.179346504039495, 'cal_slope': -0.06418186381554185, 'brier': 0.24385769264629886, 'ece': 0.20692708015954334}, 'egfr_shap_block_share': {'K': 0.146455379736617, 'R': 0.42229011252779575, 'T': 0.43125450773558727}}
+[run ] python scripts/10_imaging_figures.py  (13:50:33)
+13:50:34 [INFO] imgfig: Example patients: [('R01-127', 'EGFR-mutant', 'highest ground-glass score'), ('R01-099', 'EGFR-mutant', 'lowest ground-glass score'), ('R01-012', 'EGFR wild-type', 'highest ground-glass score'), ('R01-006', 'EGFR wild-type', 'lowest ground-glass score')]
+13:51:09 [INFO] imgfig: Saliency done for R01-127
+INFO:imgfig:Saliency done for R01-127
+13:51:12 [INFO] imgfig: Saliency done for R01-099
+INFO:imgfig:Saliency done for R01-099
+13:51:16 [INFO] imgfig: Saliency done for R01-012
+INFO:imgfig:Saliency done for R01-012
+13:51:19 [INFO] imgfig: Saliency done for R01-006
+INFO:imgfig:Saliency done for R01-006
+13:51:32 [INFO] imgfig: Imaging figures written
+INFO:imgfig:Imaging figures written
+13:51:38 [INFO] report: Report written: /home/biswabandhurj/nsclc-radiogenomics/results/RESULTS.md
+ANALYSIS FINISHED Sat Dec  5 13:51:38 IST 2026

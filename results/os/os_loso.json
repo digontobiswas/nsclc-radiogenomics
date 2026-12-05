@@ -1,0 +1,4 @@
+{
+  "feasible": false,
+  "reason": "patients per site {'R01': 117}, events per site {'R01': 41}"
+}

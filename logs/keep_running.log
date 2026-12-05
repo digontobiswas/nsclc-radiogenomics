@@ -1,0 +1,12 @@
+nohup: ignoring input
+[Sat Dec  5 12:54:41 IST 2026] attempt 1/40: job 1259246
+[Sat Dec  5 13:00:41 IST 2026] job 1259246 left the queue: CANCELLED by 0
+[Sat Dec  5 13:01:01 IST 2026] attempt 2/40: job 1259253
+[Sat Dec  5 13:16:02 IST 2026] job 1259253 left the queue: CANCELLED by 0
+[Sat Dec  5 13:16:22 IST 2026] attempt 3/40: job 1259269
+[Sat Dec  5 13:30:22 IST 2026] job 1259269 left the queue: CANCELLED by 0
+[Sat Dec  5 13:30:42 IST 2026] attempt 4/40: job 1259273
+[Sat Dec  5 13:45:43 IST 2026] job 1259273 left the queue: CANCELLED by 0
+[Sat Dec  5 13:46:03 IST 2026] attempt 5/40: job 1259281
+[Sat Dec  5 13:52:03 IST 2026] job 1259281 left the queue: COMPLETED
+[Sat Dec  5 13:52:23 IST 2026] analysis finished

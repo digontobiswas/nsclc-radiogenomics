@@ -1,0 +1,17 @@
+==========================================
+SLURM_CLUSTER_NAME = param-shakti
+SLURM_JOB_ACCOUNT = biswabandhurj
+SLURM_JOB_ID = 1259299
+SLURM_JOB_NAME = rg-analysis
+SLURM_JOB_NODELIST = cn048
+SLURM_JOB_USER = biswabandhurj
+SLURM_JOB_UID = 8519
+SLURM_JOB_PARTITION = shared
+SLURM_TASK_PID = 221695
+SLURM_SUBMIT_DIR = /scratch/scratch26/biswabandhurj/nsclc-radiogenomics
+SLURM_CPUS_ON_NODE = 32
+SLURM_NTASKS = 
+SLURM_TASK_PID = 221695
+==========================================
+[Sat Dec  5 15:19:27 IST 2026] host=cn048 cpus=32 repo=/scratch/scratch26/biswabandhurj/nsclc-radiogenomics
+Analysis already finished (results/.analysis_done); nothing to do.

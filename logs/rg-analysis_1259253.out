@@ -1,0 +1,77 @@
+==========================================
+SLURM_CLUSTER_NAME = param-shakti
+SLURM_JOB_ACCOUNT = biswabandhurj
+SLURM_JOB_ID = 1259253
+SLURM_JOB_NAME = rg-analysis
+SLURM_JOB_NODELIST = cn039
+SLURM_JOB_USER = biswabandhurj
+SLURM_JOB_UID = 8519
+SLURM_JOB_PARTITION = shared
+SLURM_TASK_PID = 335061
+SLURM_SUBMIT_DIR = /home/biswabandhurj/nsclc-radiogenomics
+SLURM_CPUS_ON_NODE = 32
+SLURM_NTASKS = 
+SLURM_TASK_PID = 335061
+==========================================
+[Sat Dec  5 13:01:06 IST 2026] host=cn039 cpus=32 repo=/home/biswabandhurj/nsclc-radiogenomics
+[skip] python scripts/04_omics_clinical.py (results/features/G_pathways.csv exists)
+[skip] python scripts/05_concepts_radiogenomics.py (results/aim1/aim1_summary.json exists)
+[skip] python scripts/06_egfr.py --n-perm 200 (results/figures/fig4_egfr.png exists)
+[run ] python scripts/07_survival.py --n-perm 200  (13:01:06)
+13:01:37 [INFO] analysis: Blocks available: {'R': (144, 373), 'F': (144, 4096), 'V': (144, 512), 'T': (144, 13), 'C': (144, 2048), 'G': (130, 60), 'K': (211, 4)}
+13:01:37 [INFO] rfs: RFS cohort: n=117 events=53 median follow-up 1149 d
+13:01:42 [INFO] runner: K                            early  C 0.499 (0.413-0.582) IBS 0.223
+13:01:46 [INFO] runner: R                            early  C 0.486 (0.394-0.578) IBS 0.228
+13:01:50 [INFO] runner: F                            early  C 0.519 (0.442-0.602) IBS 0.233
+13:01:54 [INFO] runner: C                            early  C 0.550 (0.467-0.633) IBS 0.224
+13:01:59 [INFO] runner: V                            early  C 0.510 (0.428-0.593) IBS 0.233
+13:02:03 [INFO] runner: T                            early  C 0.467 (0.378-0.550) IBS 0.236
+13:02:07 [INFO] runner: G                            early  C 0.608 (0.525-0.685) IBS 0.225
+13:02:11 [INFO] runner: V+T                          early  C 0.516 (0.432-0.602) IBS 0.237
+13:02:15 [INFO] runner: VO_imaging                   early  C 0.485 (0.408-0.564) IBS 0.241
+13:02:19 [INFO] runner: VL_imaging                   early  C 0.489 (0.408-0.568) IBS 0.260
+13:02:24 [INFO] runner: VO_full                      early  C 0.546 (0.459-0.635) IBS 0.236
+13:02:28 [INFO] runner: VL_full                      early  C 0.529 (0.445-0.614) IBS 0.240
+13:02:32 [INFO] runner: K+G                          early  C 0.598 (0.514-0.676) IBS 0.225
+13:02:36 [INFO] runner: VO_imaging                   late   C 0.517 (0.434-0.602) IBS 0.233
+13:02:41 [INFO] runner: VO_imaging                   stack  C 0.421 (0.339-0.499) IBS 0.228
+13:02:45 [INFO] runner: VL_imaging                   late   C 0.517 (0.439-0.593) IBS 0.247
+13:02:49 [INFO] runner: VL_imaging                   stack  C 0.393 (0.317-0.470) IBS 0.225
+13:02:53 [INFO] runner: VO_full                      late   C 0.558 (0.473-0.641) IBS 0.237
+13:02:57 [INFO] runner: VO_full                      stack  C 0.498 (0.413-0.581) IBS 0.231
+13:03:02 [INFO] runner: VL_full                      late   C 0.548 (0.470-0.625) IBS 0.247
+13:03:06 [INFO] runner: VL_full                      stack  C 0.492 (0.411-0.573) IBS 0.223
+13:08:23 [INFO] runner: VL_full-minus-R              early  C 0.543 (0.458-0.627) IBS 0.238
+13:08:37 [INFO] runner: VL_full-minus-F              early  C 0.548 (0.466-0.628) IBS 0.246
+13:08:58 [INFO] runner: VL_full-minus-V              early  C 0.537 (0.446-0.626) IBS 0.231
+13:09:19 [INFO] runner: VL_full-minus-T              early  C 0.538 (0.454-0.623) IBS nan
+13:09:36 [INFO] runner: VL_full-minus-G              early  C 0.465 (0.381-0.548) IBS 0.257
+13:09:57 [INFO] runner: VL_full-minus-K              early  C 0.540 (0.455-0.624) IBS 0.240
+13:10:45 [INFO] runner: V@V_k1                       early  C 0.479 (0.394-0.560) IBS 0.246
+13:10:57 [INFO] runner: V@V_k5                       early  C 0.469 (0.386-0.552) IBS 0.240
+13:11:12 [INFO] runner: C@C_k1                       early  C 0.565 (0.488-0.647) IBS 0.220
+13:11:27 [INFO] runner: C@C_k5                       early  C 0.556 (0.473-0.632) IBS 0.221
+13:11:38 [INFO] runner: T@T_single_prompt            early  C 0.481 (0.401-0.562) IBS 0.235
+13:11:50 [INFO] runner: G@G_zscore                   early  C 0.586 (0.500-0.667) IBS 0.223
+13:12:01 [INFO] runner: V@V_erode                    early  C 0.464 (0.389-0.537) IBS 0.241
+13:12:14 [INFO] runner: V@V_dilate                   early  C 0.439 (0.357-0.519) IBS 0.243
+13:12:28 [INFO] runner: C@C_erode                    early  C 0.568 (0.485-0.646) IBS 0.225
+13:12:42 [INFO] runner: C@C_dilate                   early  C 0.461 (0.382-0.540) IBS 0.233
+13:12:54 [INFO] runner: T@T_erode                    early  C 0.534 (0.453-0.621) IBS 0.235
+13:13:06 [INFO] runner: T@T_dilate                   early  C 0.488 (0.398-0.573) IBS 0.238
+13:13:25 [INFO] runner: F@F_shift+                   early  C 0.540 (0.462-0.626) IBS 0.234
+13:13:43 [INFO] runner: F@F_shift-                   early  C 0.553 (0.475-0.633) IBS 0.219
+13:13:56 [INFO] rfs: Survival analysis (rfs) done.
+[run ] python scripts/07_survival.py --endpoint os --n-perm 0 --skip-ablation  (13:13:58)
+13:14:02 [INFO] analysis: Blocks available: {'R': (144, 373), 'F': (144, 4096), 'V': (144, 512), 'T': (144, 13), 'C': (144, 2048), 'G': (130, 60), 'K': (211, 4)}
+13:14:02 [INFO] rfs: OS cohort: n=117 events=41 median follow-up 1378 d
+13:14:08 [INFO] runner: K                            early  C 0.588 (0.494-0.677) IBS 0.179
+13:14:11 [INFO] runner: R                            early  C 0.475 (0.372-0.584) IBS 0.195
+13:14:21 [INFO] runner: F                            early  C 0.598 (0.511-0.684) IBS 0.189
+13:14:27 [INFO] runner: C                            early  C 0.555 (0.474-0.636) IBS 0.194
+13:14:30 [INFO] runner: V                            early  C 0.504 (0.411-0.596) IBS 0.205
+13:14:34 [INFO] runner: T                            early  C 0.386 (0.289-0.479) IBS 0.209
+13:14:38 [INFO] runner: G                            early  C 0.540 (0.435-0.642) IBS 0.202
+13:14:42 [INFO] runner: V+T                          early  C 0.486 (0.390-0.580) IBS 0.210
+13:14:53 [INFO] runner: VO_imaging                   early  C 0.518 (0.422-0.616) IBS 0.202
+slurmstepd: error: *** JOB 1259253 ON cn039 CANCELLED AT 2026-12-05T13:15:02 ***

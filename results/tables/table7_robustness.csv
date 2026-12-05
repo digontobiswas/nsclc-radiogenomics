@@ -1,0 +1,50 @@
+task,ablation,reference,metric,value,ref_value,delta,delta_lo,delta_hi,p,kind
+EGFR,V_erode,V,AUC,0.5116959064327485,0.570906432748538,-0.0592105263157894,-0.180296497584541,0.0665401484480431,0.331,robustness
+EGFR,V_dilate,V,AUC,0.6038011695906432,0.570906432748538,0.032894736842105,-0.0953993055555556,0.1595589339339337,0.588,robustness
+EGFR,C_erode,C,AUC,0.5190058479532164,0.5460526315789473,-0.0270467836257309,-0.1434735639203494,0.0807127192982455,0.653,robustness
+EGFR,C_dilate,C,AUC,0.5358187134502924,0.5460526315789473,-0.010233918128655,-0.1162441163885321,0.0918982804920303,0.879,robustness
+EGFR,T_erode,T,AUC,0.4451754385964912,0.425438596491228,0.0197368421052631,-0.1345679347826087,0.1737991109434975,0.761,robustness
+EGFR,T_dilate,T,AUC,0.425438596491228,0.425438596491228,0.0,-0.0928390688259109,0.0947443946984387,0.999,robustness
+EGFR,F_shift+,F,AUC,0.4612573099415205,0.4992690058479532,-0.0380116959064327,-0.1324447690624162,0.0565406866417894,0.415,robustness
+EGFR,F_shift-,F,AUC,0.5504385964912281,0.4992690058479532,0.0511695906432748,-0.0557002925395483,0.1580672775689222,0.351,robustness
+RFS,V_erode,V,C-index,0.4638452237001209,0.5100362756952842,-0.0461910519951632,-0.1331767539710202,0.037883643431334,0.292,robustness
+RFS,V_dilate,V,C-index,0.4386940749697702,0.5100362756952842,-0.0713422007255139,-0.1319956871466056,-0.0118378049874035,0.019,robustness
+RFS,C_erode,C,C-index,0.5683192261185006,0.5496977025392986,0.0186215235792019,-0.0509123211257735,0.0947568938962381,0.633,robustness
+RFS,C_dilate,C,C-index,0.4611850060459492,0.5496977025392986,-0.0885126964933494,-0.1493197785882958,-0.0212528166208251,0.013,robustness
+RFS,T_erode,T,C-index,0.5339782345828296,0.4669891172914147,0.0669891172914148,0.0126335387435973,0.1239145006405743,0.014,robustness
+RFS,T_dilate,T,C-index,0.4882708585247884,0.4669891172914147,0.0212817412333736,-0.0301364699303543,0.0745827724544903,0.406,robustness
+RFS,F_shift+,F,C-index,0.539540507859734,0.5189842805320435,0.0205562273276904,-0.0162030327182336,0.0593737654118635,0.295,robustness
+RFS,F_shift-,F,C-index,0.5525997581620314,0.5189842805320435,0.0336154776299879,-0.010336072545649,0.0795363710552115,0.126,robustness
+features,"radiomics ICC(2,1) erode/dilate 1 mm",107 original features,share ICC>=0.75,0.40186915887850466,,,,,,robustness
+features,"concept-score ICC(2,1) erode/dilate 2 mm","min 0.79, max 0.92",median ICC,0.8708459099035359,,,,,,robustness
+EGFR,label permutation null (200 perms),VL_full,p_perm,0.004975124378109453,0.8362573099415205,0.3405427631578948,,,,robustness
+EGFR,label permutation null (200 perms),VO_full,p_perm,0.004975124378109453,0.8296783625730995,0.33275950292397666,,,,robustness
+RFS,label permutation null (200 perms),VL_full,p_perm,0.26865671641791045,0.5291414752116083,0.02750120918984289,,,,robustness
+RFS,label permutation null (200 perms),VO_full,p_perm,0.22885572139303484,0.5458282950423217,0.04320979443772677,,,,robustness
+EGFR,leave-one-site-out,site counts {'R01': 94}; mutants per site {'R01': 18} (need >=15 patients and >=5 per class per site),feasible,0.0,,,,,,robustness
+RFS,leave-one-site-out,"patients per site {'R01': 117}, events per site {'R01': 53}",feasible,0.0,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),K,AUC SD,0.0277378570095794,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),R,AUC SD,0.0264505009233046,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),F,AUC SD,0.062386196876412,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),C,AUC SD,0.0630348426299577,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),V,AUC SD,0.0468590771549353,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),T,AUC SD,0.0343229000157862,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),G,AUC SD,0.0203426623535595,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),V+T,AUC SD,0.0500585441132351,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),VO_imaging,AUC SD,0.0554189152404418,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),VL_imaging,AUC SD,0.0413290414674231,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),VO_full,AUC SD,0.0373538011695906,,,,,,robustness
+EGFR,CV seed variability (SD over repeats),VL_full,AUC SD,0.0305184586917369,,,,,,robustness
+RFS,CV seed variability (SD over repeats),K,C SD,0.0280202032468671,,,,,,robustness
+RFS,CV seed variability (SD over repeats),R,C SD,0.0321397201074935,,,,,,robustness
+RFS,CV seed variability (SD over repeats),F,C SD,0.030163758692738,,,,,,robustness
+RFS,CV seed variability (SD over repeats),C,C SD,0.0314793921637006,,,,,,robustness
+RFS,CV seed variability (SD over repeats),V,C SD,0.0377056358299111,,,,,,robustness
+RFS,CV seed variability (SD over repeats),T,C SD,0.0331579257813472,,,,,,robustness
+RFS,CV seed variability (SD over repeats),G,C SD,0.0307452443470746,,,,,,robustness
+RFS,CV seed variability (SD over repeats),V+T,C SD,0.0352740304690394,,,,,,robustness
+RFS,CV seed variability (SD over repeats),VO_imaging,C SD,0.0261016700889536,,,,,,robustness
+RFS,CV seed variability (SD over repeats),VL_imaging,C SD,0.0287294167848253,,,,,,robustness
+RFS,CV seed variability (SD over repeats),VO_full,C SD,0.0321934482112052,,,,,,robustness
+RFS,CV seed variability (SD over repeats),VL_full,C SD,0.0197481988736226,,,,,,robustness
+RFS,CV seed variability (SD over repeats),K+G,C SD,0.0353374927298962,,,,,,robustness

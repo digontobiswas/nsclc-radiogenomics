@@ -1,0 +1,1062 @@
+[Fri Dec  4 18:07:31 IST 2026] host=login05 cpus=40 repo=/home/biswabandhurj/nsclc-radiogenomics
+Collecting package metadata (current_repodata.json): ...working... done
+Solving environment: ...working... done
+
+
+==> WARNING: A newer version of conda exists. <==
+  current version: 4.8.4
+  latest version: 26.10.0
+
+Please update conda by running
+
+    $ conda update -n base conda
+
+
+
+## Package Plan ##
+
+  environment location: /home/biswabandhurj/.conda/envs/nsclc-rg
+
+  added / updated specs:
+    - pip
+    - python=3.10
+
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-20_gnu
+  bzip2              conda-forge/linux-64::bzip2-1.0.8-hda65f42_10
+  ca-certificates    conda-forge/linux-64::ca-certificates-2025.1.31-hbcca054_0
+  ld_impl_linux-64   conda-forge/linux-64::ld_impl_linux-64-2.46.1-default_hbd61a6d_103
+  libexpat           conda-forge/linux-64::libexpat-2.11.0-hd2095e1_0
+  libffi             conda-forge/linux-64::libffi-3.7.0-h81df57d_1
+  libgcc             conda-forge/linux-64::libgcc-16.2.0-ha9f2e26_7
+  libgomp            conda-forge/linux-64::libgomp-16.2.0-he0feb66_7
+  liblzma            conda-forge/linux-64::liblzma-5.8.3-hb03c661_1
+  libnsl             conda-forge/linux-64::libnsl-2.0.1-hb9d3cd8_1
+  libsqlite          conda-forge/linux-64::libsqlite-3.54.1-h0737f62_101
+  libuuid            conda-forge/linux-64::libuuid-2.42.4-hcfc3c73_1
+  libxcrypt          conda-forge/linux-64::libxcrypt-4.4.38-h280c20c_0
+  libzlib            conda-forge/linux-64::libzlib-1.3.2-hc0fcb76_4
+  ncurses            conda-forge/linux-64::ncurses-6.6-hdb14827_1
+  openssl            conda-forge/linux-64::openssl-3.6.5-h781a0a9_0
+  packaging          conda-forge/noarch::packaging-26.4-pyhc364b38_0
+  pip                conda-forge/noarch::pip-26.1.2-pyh8b19718_0
+  python             conda-forge/linux-64::python-3.10.22-h267e890_0_cpython
+  readline           conda-forge/linux-64::readline-8.3-hd6e31c0_1
+  setuptools         conda-forge/noarch::setuptools-83.0.0-pyh332efcf_0
+  tk                 conda-forge/linux-64::tk-8.6.13-noxft_h1df4ec4_4
+  tzdata             conda-forge/noarch::tzdata-2026e-h5d301ff_0
+  wheel              conda-forge/noarch::wheel-0.48.0-pyhd8ed1ab_0
+  zstd               conda-forge/linux-64::zstd-1.5.7-hb78ec9c_7
+
+
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+#
+# To activate this environment, use
+#
+#     $ conda activate nsclc-rg
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
+Collecting pip<25
+  Downloading pip-24.3.1-py3-none-any.whl.metadata (3.7 kB)
+Requirement already satisfied: wheel in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (0.48.0)
+Requirement already satisfied: packaging>=24.0 in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from wheel) (26.4)
+Downloading pip-24.3.1-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 7.4 MB/s  0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 26.1.2
+    Uninstalling pip-26.1.2:
+      Successfully uninstalled pip-26.1.2
+Successfully installed pip-24.3.1
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
+Collecting torch==2.5.1+cpu
+  Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.5.1%2Bcpu-cp310-cp310-linux_x86_64.whl (174.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 174.7/174.7 MB 39.9 MB/s eta 0:00:00
+Collecting torchvision==0.20.1+cpu
+  Downloading https://download-r2.pytorch.org/whl/cpu/torchvision-0.20.1%2Bcpu-cp310-cp310-linux_x86_64.whl (1.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 17.1 MB/s eta 0:00:00
+Collecting filelock (from torch==2.5.1+cpu)
+  Using cached filelock-4.1.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.8.0 (from torch==2.5.1+cpu)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting networkx (from torch==2.5.1+cpu)
+  Using cached networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+Collecting jinja2 (from torch==2.5.1+cpu)
+  Using cached https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.5.1+cpu)
+  Using cached fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting sympy==1.13.1 (from torch==2.5.1+cpu)
+  Using cached sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+Collecting numpy (from torchvision==0.20.1+cpu)
+  Using cached numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.20.1+cpu)
+  Using cached pillow-12.2.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (8.8 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.5.1+cpu)
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.5.1+cpu)
+  Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Using cached sympy-1.13.1-py3-none-any.whl (6.2 MB)
+Using cached pillow-12.2.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.1 MB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached filelock-4.1.0-py3-none-any.whl (133 kB)
+Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Using cached https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached networkx-3.4.2-py3-none-any.whl (1.7 MB)
+Using cached numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Installing collected packages: mpmath, typing-extensions, sympy, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch, torchvision
+Successfully installed MarkupSafe-3.0.4 filelock-4.1.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 numpy-2.2.6 pillow-12.2.0 sympy-1.13.1 torch-2.5.1+cpu torchvision-0.20.1+cpu typing-extensions-4.16.0
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
+Collecting numpy==1.26.4 (from -r requirements-hpc.txt (line 4))
+  Using cached numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting pandas==2.2.3 (from -r requirements-hpc.txt (line 5))
+  Downloading pandas-2.2.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+Collecting scipy==1.13.1 (from -r requirements-hpc.txt (line 6))
+  Downloading scipy-1.13.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Collecting scikit-learn==1.5.2 (from -r requirements-hpc.txt (line 7))
+  Downloading scikit_learn-1.5.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+Collecting scikit-survival==0.23.1 (from -r requirements-hpc.txt (line 8))
+  Downloading scikit_survival-0.23.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (48 kB)
+Collecting lifelines==0.29.0 (from -r requirements-hpc.txt (line 9))
+  Downloading lifelines-0.29.0-py3-none-any.whl.metadata (3.2 kB)
+Collecting statsmodels==0.14.4 (from -r requirements-hpc.txt (line 10))
+  Downloading statsmodels-0.14.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.2 kB)
+Collecting SimpleITK==2.4.0 (from -r requirements-hpc.txt (line 11))
+  Downloading SimpleITK-2.4.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.9 kB)
+Collecting pydicom==2.4.4 (from -r requirements-hpc.txt (line 12))
+  Downloading pydicom-2.4.4-py3-none-any.whl.metadata (7.8 kB)
+Collecting nibabel==5.2.1 (from -r requirements-hpc.txt (line 13))
+  Downloading nibabel-5.2.1-py3-none-any.whl.metadata (8.8 kB)
+Collecting pillow==10.4.0 (from -r requirements-hpc.txt (line 14))
+  Using cached pillow-10.4.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.2 kB)
+Collecting matplotlib==3.9.2 (from -r requirements-hpc.txt (line 15))
+  Downloading matplotlib-3.9.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting seaborn==0.13.2 (from -r requirements-hpc.txt (line 16))
+  Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting PyWavelets==1.6.0 (from -r requirements-hpc.txt (line 17))
+  Downloading pywavelets-1.6.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.0 kB)
+Collecting pyyaml==6.0.2 (from -r requirements-hpc.txt (line 18))
+  Downloading PyYAML-6.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+Collecting requests (from -r requirements-hpc.txt (line 19))
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting joblib==1.4.2 (from -r requirements-hpc.txt (line 20))
+  Downloading joblib-1.4.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting tqdm (from -r requirements-hpc.txt (line 21))
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting tabulate (from -r requirements-hpc.txt (line 22))
+  Using cached tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+Collecting shap==0.46.0 (from -r requirements-hpc.txt (line 23))
+  Downloading shap-0.46.0-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (24 kB)
+Collecting numba==0.60.0 (from -r requirements-hpc.txt (line 24))
+  Downloading numba-0.60.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+Collecting llvmlite==0.43.0 (from -r requirements-hpc.txt (line 25))
+  Downloading llvmlite-0.43.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.8 kB)
+Collecting open_clip_torch==2.29.0 (from -r requirements-hpc.txt (line 26))
+  Downloading open_clip_torch-2.29.0-py3-none-any.whl.metadata (31 kB)
+Collecting timm==1.0.11 (from -r requirements-hpc.txt (line 27))
+  Downloading timm-1.0.11-py3-none-any.whl.metadata (48 kB)
+Collecting transformers==4.46.3 (from -r requirements-hpc.txt (line 28))
+  Using cached transformers-4.46.3-py3-none-any.whl.metadata (44 kB)
+Collecting tokenizers==0.20.3 (from -r requirements-hpc.txt (line 29))
+  Using cached tokenizers-0.20.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting safetensors==0.4.5 (from -r requirements-hpc.txt (line 30))
+  Downloading safetensors-0.4.5-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.8 kB)
+Collecting huggingface_hub==0.26.2 (from -r requirements-hpc.txt (line 31))
+  Downloading huggingface_hub-0.26.2-py3-none-any.whl.metadata (13 kB)
+Collecting ftfy (from -r requirements-hpc.txt (line 32))
+  Downloading ftfy-6.3.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting regex (from -r requirements-hpc.txt (line 33))
+  Using cached regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (40 kB)
+Collecting versioneer (from -r requirements-hpc.txt (line 34))
+  Using cached versioneer-0.29-py3-none-any.whl.metadata (16 kB)
+Collecting setuptools<70 (from -r requirements-hpc.txt (line 35))
+  Downloading setuptools-69.5.1-py3-none-any.whl.metadata (6.2 kB)
+Requirement already satisfied: wheel in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from -r requirements-hpc.txt (line 36)) (0.48.0)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3->-r requirements-hpc.txt (line 5))
+  Using cached python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting pytz>=2020.1 (from pandas==2.2.3->-r requirements-hpc.txt (line 5))
+  Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.3->-r requirements-hpc.txt (line 5))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.5.2->-r requirements-hpc.txt (line 7))
+  Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting ecos (from scikit-survival==0.23.1->-r requirements-hpc.txt (line 8))
+  Downloading ecos-2.0.14-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (8.0 kB)
+Collecting numexpr (from scikit-survival==0.23.1->-r requirements-hpc.txt (line 8))
+  Downloading numexpr-2.10.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.9 kB)
+Collecting osqp!=0.6.0,!=0.6.1 (from scikit-survival==0.23.1->-r requirements-hpc.txt (line 8))
+  Downloading osqp-1.1.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+Collecting autograd>=1.5 (from lifelines==0.29.0->-r requirements-hpc.txt (line 9))
+  Downloading autograd-1.9.1-py3-none-any.whl.metadata (6.1 kB)
+Collecting autograd-gamma>=0.3 (from lifelines==0.29.0->-r requirements-hpc.txt (line 9))
+  Downloading autograd_gamma-0.4.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting formulaic>=0.2.2 (from lifelines==0.29.0->-r requirements-hpc.txt (line 9))
+  Downloading formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+Collecting patsy>=0.5.6 (from statsmodels==0.14.4->-r requirements-hpc.txt (line 10))
+  Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+Requirement already satisfied: packaging>=21.3 in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from statsmodels==0.14.4->-r requirements-hpc.txt (line 10)) (26.4)
+Collecting contourpy>=1.0.1 (from matplotlib==3.9.2->-r requirements-hpc.txt (line 15))
+  Using cached contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.9.2->-r requirements-hpc.txt (line 15))
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.9.2->-r requirements-hpc.txt (line 15))
+  Using cached fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (125 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.9.2->-r requirements-hpc.txt (line 15))
+  Using cached kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.2 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.9.2->-r requirements-hpc.txt (line 15))
+  Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting slicer==0.0.8 (from shap==0.46.0->-r requirements-hpc.txt (line 23))
+  Downloading slicer-0.0.8-py3-none-any.whl.metadata (4.0 kB)
+Collecting cloudpickle (from shap==0.46.0->-r requirements-hpc.txt (line 23))
+  Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Requirement already satisfied: torch>=1.9.0 in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from open_clip_torch==2.29.0->-r requirements-hpc.txt (line 26)) (2.5.1+cpu)
+Requirement already satisfied: torchvision in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from open_clip_torch==2.29.0->-r requirements-hpc.txt (line 26)) (0.20.1+cpu)
+Requirement already satisfied: filelock in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from transformers==4.46.3->-r requirements-hpc.txt (line 28)) (4.1.0)
+Requirement already satisfied: fsspec>=2023.5.0 in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from huggingface_hub==0.26.2->-r requirements-hpc.txt (line 31)) (2026.9.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from huggingface_hub==0.26.2->-r requirements-hpc.txt (line 31)) (4.16.0)
+Collecting charset_normalizer<4,>=2 (from requests->-r requirements-hpc.txt (line 19))
+  Using cached charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->-r requirements-hpc.txt (line 19))
+  Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->-r requirements-hpc.txt (line 19))
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->-r requirements-hpc.txt (line 19))
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting wcwidth (from ftfy->-r requirements-hpc.txt (line 32))
+  Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+Collecting interface-meta>=1.2.0 (from formulaic>=0.2.2->lifelines==0.29.0->-r requirements-hpc.txt (line 9))
+  Downloading interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting narwhals>=1.17 (from formulaic>=0.2.2->lifelines==0.29.0->-r requirements-hpc.txt (line 9))
+  Downloading narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
+Collecting wrapt>=1.0 (from formulaic>=0.2.2->lifelines==0.29.0->-r requirements-hpc.txt (line 9))
+  Downloading wrapt-2.5.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Requirement already satisfied: jinja2 in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from osqp!=0.6.0,!=0.6.1->scikit-survival==0.23.1->-r requirements-hpc.txt (line 8)) (3.1.6)
+Collecting six>=1.6 (from python-dateutil>=2.8.2->pandas==2.2.3->-r requirements-hpc.txt (line 5))
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Requirement already satisfied: networkx in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from torch>=1.9.0->open_clip_torch==2.29.0->-r requirements-hpc.txt (line 26)) (3.4.2)
+Requirement already satisfied: sympy==1.13.1 in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from torch>=1.9.0->open_clip_torch==2.29.0->-r requirements-hpc.txt (line 26)) (1.13.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from sympy==1.13.1->torch>=1.9.0->open_clip_torch==2.29.0->-r requirements-hpc.txt (line 26)) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from jinja2->osqp!=0.6.0,!=0.6.1->scikit-survival==0.23.1->-r requirements-hpc.txt (line 8)) (3.0.4)
+Using cached numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+Downloading pandas-2.2.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 26.3 MB/s eta 0:00:00
+Downloading scipy-1.13.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 40.2 MB/s eta 0:00:00
+Downloading scikit_learn-1.5.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.3/13.3 MB 43.7 MB/s eta 0:00:00
+Downloading scikit_survival-0.23.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 5.1 MB/s eta 0:00:00
+Downloading lifelines-0.29.0-py3-none-any.whl (349 kB)
+Downloading statsmodels-0.14.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 28.6 MB/s eta 0:00:00
+Downloading SimpleITK-2.4.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (52.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 52.4/52.4 MB 33.7 MB/s eta 0:00:00
+Downloading pydicom-2.4.4-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 29.3 MB/s eta 0:00:00
+Downloading nibabel-5.2.1-py3-none-any.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 29.4 MB/s eta 0:00:00
+Using cached pillow-10.4.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.4 MB)
+Downloading matplotlib-3.9.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 32.6 MB/s eta 0:00:00
+Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+Downloading pywavelets-1.6.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 29.7 MB/s eta 0:00:00
+Downloading PyYAML-6.0.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (751 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 751.2/751.2 kB 19.5 MB/s eta 0:00:00
+Downloading joblib-1.4.2-py3-none-any.whl (301 kB)
+Downloading shap-0.46.0-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (540 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 540.1/540.1 kB 12.3 MB/s eta 0:00:00
+Downloading numba-0.60.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 13.3 MB/s eta 0:00:00
+Downloading llvmlite-0.43.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (43.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.9/43.9 MB 36.3 MB/s eta 0:00:00
+Downloading open_clip_torch-2.29.0-py3-none-any.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 32.5 MB/s eta 0:00:00
+Downloading timm-1.0.11-py3-none-any.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 32.8 MB/s eta 0:00:00
+Using cached transformers-4.46.3-py3-none-any.whl (10.0 MB)
+Using cached tokenizers-0.20.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+Downloading safetensors-0.4.5-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (435 kB)
+Downloading huggingface_hub-0.26.2-py3-none-any.whl (447 kB)
+Downloading slicer-0.0.8-py3-none-any.whl (15 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Using cached tabulate-0.10.0-py3-none-any.whl (39 kB)
+Downloading ftfy-6.3.1-py3-none-any.whl (44 kB)
+Using cached regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (797 kB)
+Using cached versioneer-0.29-py3-none-any.whl (46 kB)
+Downloading setuptools-69.5.1-py3-none-any.whl (894 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 894.6/894.6 kB 21.3 MB/s eta 0:00:00
+Downloading autograd-1.9.1-py3-none-any.whl (54 kB)
+Downloading autograd_gamma-0.4.2-py3-none-any.whl (3.8 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Using cached contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Using cached fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+Downloading formulaic-1.2.2-py3-none-any.whl (118 kB)
+Using cached idna-3.21-py3-none-any.whl (69 kB)
+Using cached kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+Downloading osqp-1.1.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (356 kB)
+Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Using cached python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading ecos-2.0.14-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (218 kB)
+Downloading numexpr-2.10.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (376 kB)
+Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 827.3/827.3 kB 21.9 MB/s eta 0:00:00
+Downloading interface_meta-2.0.1-py3-none-any.whl (15 kB)
+Downloading narwhals-2.30.0-py3-none-any.whl (510 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading wrapt-2.5.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Installing collected packages: SimpleITK, pytz, wrapt, wcwidth, versioneer, urllib3, tzdata, tqdm, threadpoolctl, tabulate, slicer, six, setuptools, safetensors, regex, pyyaml, pyparsing, pydicom, pillow, numpy, narwhals, llvmlite, kiwisolver, joblib, interface-meta, idna, fonttools, cycler, cloudpickle, charset_normalizer, certifi, scipy, requests, PyWavelets, python-dateutil, patsy, numexpr, numba, nibabel, ftfy, contourpy, autograd, scikit-learn, pandas, osqp, matplotlib, huggingface_hub, ecos, autograd-gamma, tokenizers, timm, statsmodels, shap, seaborn, scikit-survival, formulaic, transformers, open_clip_torch, lifelines
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 83.0.0
+    Uninstalling setuptools-83.0.0:
+      Successfully uninstalled setuptools-83.0.0
+  Attempting uninstall: pillow
+    Found existing installation: pillow 12.2.0
+    Uninstalling pillow-12.2.0:
+      Successfully uninstalled pillow-12.2.0
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.2.6
+    Uninstalling numpy-2.2.6:
+      Successfully uninstalled numpy-2.2.6
+Successfully installed PyWavelets-1.6.0 SimpleITK-2.4.0 autograd-1.9.1 autograd-gamma-0.4.2 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.3.2 cycler-0.12.1 ecos-2.0.14 fonttools-4.65.0 formulaic-1.2.2 ftfy-6.3.1 huggingface_hub-0.26.2 idna-3.21 interface-meta-2.0.1 joblib-1.4.2 kiwisolver-1.5.1 lifelines-0.29.0 llvmlite-0.43.0 matplotlib-3.9.2 narwhals-2.30.0 nibabel-5.2.1 numba-0.60.0 numexpr-2.10.0 numpy-1.26.4 open_clip_torch-2.29.0 osqp-1.1.0 pandas-2.2.3 patsy-1.0.3 pillow-10.4.0 pydicom-2.4.4 pyparsing-3.3.3 python-dateutil-3.0.0 pytz-2026.6 pyyaml-6.0.2 regex-2026.9.29 requests-2.34.2 safetensors-0.4.5 scikit-learn-1.5.2 scikit-survival-0.23.1 scipy-1.13.1 seaborn-0.13.2 setuptools-69.5.1 shap-0.46.0 six-1.17.0 slicer-0.0.8 statsmodels-0.14.4 tabulate-0.10.0 threadpoolctl-3.8.0 timm-1.0.11 tokenizers-0.20.3 tqdm-4.70.1 transformers-4.46.3 tzdata-2026.6 urllib3-2.8.0 versioneer-0.29 wcwidth-0.9.6 wrapt-2.5.2
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+main env OK, torch 2.5.1+cpu
+Collecting pyradiomics==3.1.0
+  Using cached pyradiomics-3.1.0.tar.gz (34.5 MB)
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+  WARNING: Requested pyradiomics==3.1.0 from https://files.pythonhosted.org/packages/03/c1/20fc2c50ab1e3304da36d866042a1905a2b05a1431ece35448ab6b4578f2/pyradiomics-3.1.0.tar.gz, but installing version 3.0.1a1
+Discarding https://files.pythonhosted.org/packages/03/c1/20fc2c50ab1e3304da36d866042a1905a2b05a1431ece35448ab6b4578f2/pyradiomics-3.1.0.tar.gz (from https://pypi.org/simple/pyradiomics/): Requested pyradiomics==3.1.0 from https://files.pythonhosted.org/packages/03/c1/20fc2c50ab1e3304da36d866042a1905a2b05a1431ece35448ab6b4578f2/pyradiomics-3.1.0.tar.gz has inconsistent version: expected '3.1.0', but metadata has '3.0.1a1'
+ERROR: Could not find a version that satisfies the requirement pyradiomics==3.1.0 (from versions: 2.0.0, 2.0.1, 2.1.0, 2.1.1, 2.1.2, 2.2.0, 3.0, 3.0.1a3, 3.0.1, 3.1.0)
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+ERROR: No matching distribution found for pyradiomics==3.1.0
+Collecting pyradiomics==3.0.1
+  Downloading pyradiomics-3.0.1.tar.gz (34.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.5/34.5 MB 35.5 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Building wheels for collected packages: pyradiomics
+  Building wheel for pyradiomics (setup.py): started
+  Building wheel for pyradiomics (setup.py): finished with status 'done'
+  Created wheel for pyradiomics: filename=pyradiomics-3.0.1-cp310-cp310-linux_x86_64.whl size=116686 sha256=d85dd306282fdfb58005d0938404f1005a95063759d537f3dfed969ba892e430
+  Stored in directory: /home/biswabandhurj/.cache/pip/wheels/91/c5/13/c5fd4c5ad3edf4062bb3855bd66fad25871c9c6dc0b3fda544
+Successfully built pyradiomics
+Installing collected packages: pyradiomics
+Successfully installed pyradiomics-3.0.1
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
+Collecting pykwalify
+  Downloading pykwalify-1.8.0-py2.py3-none-any.whl.metadata (5.3 kB)
+Requirement already satisfied: six in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (1.17.0)
+Collecting docopt>=0.6.2 (from pykwalify)
+  Downloading docopt-0.6.2.tar.gz (25 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: python-dateutil>=2.8.0 in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from pykwalify) (3.0.0)
+Collecting ruamel.yaml>=0.16.0 (from pykwalify)
+  Downloading ruamel_yaml-0.19.1-py3-none-any.whl.metadata (16 kB)
+Requirement already satisfied: tzdata in /home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages (from python-dateutil>=2.8.0->pykwalify) (2026.6)
+Downloading pykwalify-1.8.0-py2.py3-none-any.whl (24 kB)
+Downloading ruamel_yaml-0.19.1-py3-none-any.whl (118 kB)
+Building wheels for collected packages: docopt
+  Building wheel for docopt (setup.py): started
+  Building wheel for docopt (setup.py): finished with status 'done'
+  Created wheel for docopt: filename=docopt-0.6.2-py2.py3-none-any.whl size=13705 sha256=368d1a5f8debea4e76db3b07a970f7c9f6bc400f36c994c4dc2e3d42d3575725
+  Stored in directory: /home/biswabandhurj/.cache/pip/wheels/fc/ab/d4/5da2067ac95b36618c629a5f93f809425700506f72c9732fac
+Successfully built docopt
+Installing collected packages: docopt, ruamel.yaml, pykwalify
+Successfully installed docopt-0.6.2 pykwalify-1.8.0 ruamel.yaml-0.19.1
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+pyradiomics OK v3.0.1
+=== MAIN ENVIRONMENT READY ===
+conda env nsclc-fmcib exists
+Collecting pip<25
+  Using cached pip-24.3.1-py3-none-any.whl.metadata (3.7 kB)
+Using cached pip-24.3.1-py3-none-any.whl (1.8 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 26.3
+    Uninstalling pip-26.3:
+      Successfully uninstalled pip-26.3
+Successfully installed pip-24.3.1
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
+Collecting torch==2.5.1+cpu
+  Using cached https://download-r2.pytorch.org/whl/cpu/torch-2.5.1%2Bcpu-cp310-cp310-linux_x86_64.whl (174.7 MB)
+Collecting torchvision==0.20.1+cpu
+  Using cached https://download-r2.pytorch.org/whl/cpu/torchvision-0.20.1%2Bcpu-cp310-cp310-linux_x86_64.whl (1.8 MB)
+Collecting numpy==1.26.4
+  Using cached numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting pandas==2.2.3
+  Using cached pandas-2.2.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+Collecting SimpleITK==2.4.0
+  Using cached SimpleITK-2.4.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.9 kB)
+Collecting pydicom==2.4.4
+  Using cached pydicom-2.4.4-py3-none-any.whl.metadata (7.8 kB)
+Collecting pyyaml
+  Using cached pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting filelock (from torch==2.5.1+cpu)
+  Using cached filelock-4.1.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.8.0 (from torch==2.5.1+cpu)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting networkx (from torch==2.5.1+cpu)
+  Using cached networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+Collecting jinja2 (from torch==2.5.1+cpu)
+  Using cached https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.5.1+cpu)
+  Using cached fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting sympy==1.13.1 (from torch==2.5.1+cpu)
+  Using cached sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.20.1+cpu)
+  Using cached pillow-12.2.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (8.8 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.3)
+  Using cached python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting pytz>=2020.1 (from pandas==2.2.3)
+  Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.3)
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.5.1+cpu)
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting six>=1.6 (from python-dateutil>=2.8.2->pandas==2.2.3)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.5.1+cpu)
+  Using cached markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Using cached numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+Using cached pandas-2.2.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+Using cached SimpleITK-2.4.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (52.4 MB)
+Using cached pydicom-2.4.4-py3-none-any.whl (1.8 MB)
+Using cached sympy-1.13.1-py3-none-any.whl (6.2 MB)
+Using cached pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
+Using cached pillow-12.2.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.1 MB)
+Using cached python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Using cached filelock-4.1.0-py3-none-any.whl (133 kB)
+Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Using cached https://download.pytorch.org/whl/jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached networkx-3.4.2-py3-none-any.whl (1.7 MB)
+Using cached markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Installing collected packages: SimpleITK, pytz, mpmath, tzdata, typing-extensions, sympy, six, pyyaml, pydicom, pillow, numpy, networkx, MarkupSafe, fsspec, filelock, python-dateutil, jinja2, torch, pandas, torchvision
+Successfully installed MarkupSafe-3.0.4 SimpleITK-2.4.0 filelock-4.1.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 numpy-1.26.4 pandas-2.2.3 pillow-12.2.0 pydicom-2.4.4 python-dateutil-3.0.0 pytz-2026.6 pyyaml-6.0.4 six-1.17.0 sympy-1.13.1 torch-2.5.1+cpu torchvision-0.20.1+cpu typing-extensions-4.16.0 tzdata-2026.6
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cpu
+Collecting foundation-cancer-image-biomarker
+  Using cached foundation_cancer_image_biomarker-1.0.1a8-py3-none-any.whl.metadata (4.6 kB)
+Collecting aiohttp<4.0.0,>=3.11.12 (from foundation-cancer-image-biomarker)
+  Downloading aiohttp-3.14.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting certifi>=2024.07.04 (from foundation-cancer-image-biomarker)
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting dcmrtstruct2nii<6,>=5 (from foundation-cancer-image-biomarker)
+  Downloading dcmrtstruct2nii-5.tar.gz (14 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting fonttools<5.0.0,>=4.44.0 (from foundation-cancer-image-biomarker)
+  Using cached fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (125 kB)
+Collecting google-cloud-storage<3.0.0,>=2.9.0 (from foundation-cancer-image-biomarker)
+  Downloading google_cloud_storage-2.19.0-py2.py3-none-any.whl.metadata (9.1 kB)
+Collecting gunicorn<24.0.0,>=23.0.0 (from foundation-cancer-image-biomarker)
+  Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting itk<6.0.0,>=5.3.0 (from foundation-cancer-image-biomarker)
+  Downloading itk-5.4.8-cp310-cp310-manylinux2014_x86_64.whl.metadata (22 kB)
+Requirement already satisfied: jinja2<4.0.0,>=3.1.5 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from foundation-cancer-image-biomarker) (3.1.6)
+Collecting lightly==1.4.19 (from foundation-cancer-image-biomarker)
+  Downloading lightly-1.4.19-py3-none-any.whl.metadata (27 kB)
+Collecting matplotlib<4.0.0,>=3.7.1 (from foundation-cancer-image-biomarker)
+  Using cached matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (52 kB)
+Collecting mkdocs-material>=9.5.32 (from foundation-cancer-image-biomarker)
+  Downloading mkdocs_material-9.7.7-py3-none-any.whl.metadata (19 kB)
+Requirement already satisfied: mpmath==1.3.0 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from foundation-cancer-image-biomarker) (1.3.0)
+Collecting nibabel<6.0.0,>=5.1.0 (from foundation-cancer-image-biomarker)
+  Downloading nibabel-5.4.2-py3-none-any.whl.metadata (8.9 kB)
+Collecting pip<26.0.0,>=25.0.1 (from foundation-cancer-image-biomarker)
+  Downloading pip-25.3-py3-none-any.whl.metadata (4.7 kB)
+Collecting platipy==0.4.1 (from foundation-cancer-image-biomarker)
+  Downloading platipy-0.4.1-py3-none-any.whl.metadata (5.3 kB)
+Collecting project-lighter==0.0.2a19 (from foundation-cancer-image-biomarker)
+  Downloading project_lighter-0.0.2a19-py3-none-any.whl.metadata (3.8 kB)
+Collecting pydantic==1.10.13 (from foundation-cancer-image-biomarker)
+  Downloading pydantic-1.10.13-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (149 kB)
+Requirement already satisfied: pydicom<3.0.0,>=2.4.0 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from foundation-cancer-image-biomarker) (2.4.4)
+Collecting pydicom-seg<0.5.0,>=0.4.1 (from foundation-cancer-image-biomarker)
+  Downloading pydicom_seg-0.4.1-py3-none-any.whl.metadata (5.2 kB)
+Collecting pynrrd<2.0.0,>=1.0.0 (from foundation-cancer-image-biomarker)
+  Downloading pynrrd-1.1.4-py3-none-any.whl.metadata (5.5 kB)
+Collecting requests>=2.32.2 (from foundation-cancer-image-biomarker)
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting scikit-learn>=1.5.0 (from foundation-cancer-image-biomarker)
+  Using cached scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+Collecting scipy==1.10.0 (from foundation-cancer-image-biomarker)
+  Downloading scipy-1.10.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (58 kB)
+Collecting sentry-sdk>=2.8.0 (from foundation-cancer-image-biomarker)
+  Downloading sentry_sdk-3.1.0b3-py3-none-any.whl.metadata (8.0 kB)
+Requirement already satisfied: setuptools>=70.0.0 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from foundation-cancer-image-biomarker) (83.0.0)
+Collecting sqlalchemy<3.0.0,>=2.0.37 (from foundation-cancer-image-biomarker)
+  Downloading sqlalchemy-2.1.0b3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10 kB)
+Collecting thedicomsort<2.0.0,>=1.0.1 (from foundation-cancer-image-biomarker)
+  Downloading thedicomsort-1.0.1-py3-none-any.whl.metadata (3.4 kB)
+Collecting tornado<7.0.0,>=6.4.2 (from foundation-cancer-image-biomarker)
+  Downloading tornado-6.5.10-cp39-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (2.8 kB)
+Collecting urllib3>=2.2.2 (from foundation-cancer-image-biomarker)
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting virtualenv>=20.26.6 (from foundation-cancer-image-biomarker)
+  Downloading virtualenv-21.15.14-py3-none-any.whl.metadata (4.1 kB)
+Collecting wandb<0.17.0,>=0.16.3 (from foundation-cancer-image-biomarker)
+  Downloading wandb-0.16.6-py3-none-any.whl.metadata (10 kB)
+Collecting werkzeug<4.0.0,>=3.0.1 (from foundation-cancer-image-biomarker)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting wget<4.0,>=3.2 (from foundation-cancer-image-biomarker)
+  Downloading wget-3.2.zip (10 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting zipp>=3.19.1 (from foundation-cancer-image-biomarker)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting hydra-core>=1.0.0 (from lightly==1.4.19->foundation-cancer-image-biomarker)
+  Downloading hydra_core-1.4.0rc3-py3-none-any.whl.metadata (5.3 kB)
+Collecting lightly-utils~=0.0.0 (from lightly==1.4.19->foundation-cancer-image-biomarker)
+  Downloading lightly_utils-0.0.2-py3-none-any.whl.metadata (1.4 kB)
+Requirement already satisfied: numpy>=1.18.1 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from lightly==1.4.19->foundation-cancer-image-biomarker) (1.26.4)
+Requirement already satisfied: python-dateutil>=2.5.3 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from lightly==1.4.19->foundation-cancer-image-biomarker) (3.0.0)
+Requirement already satisfied: six>=1.10 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from lightly==1.4.19->foundation-cancer-image-biomarker) (1.17.0)
+Collecting tqdm>=4.44 (from lightly==1.4.19->foundation-cancer-image-biomarker)
+  Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting aenum>=3.1.11 (from lightly==1.4.19->foundation-cancer-image-biomarker)
+  Downloading aenum-3.1.17-py3-none-any.whl.metadata (3.8 kB)
+Requirement already satisfied: torch in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from lightly==1.4.19->foundation-cancer-image-biomarker) (2.5.1+cpu)
+Requirement already satisfied: torchvision in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from lightly==1.4.19->foundation-cancer-image-biomarker) (0.20.1+cpu)
+Collecting pytorch-lightning>=1.0.4 (from lightly==1.4.19->foundation-cancer-image-biomarker)
+  Downloading pytorch_lightning-2.6.6-py3-none-any.whl.metadata (21 kB)
+Requirement already satisfied: SimpleITK>=2.0.2 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from platipy==0.4.1->foundation-cancer-image-biomarker) (2.4.0)
+Collecting vtk>=9.0.1 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading vtk-9.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.6 kB)
+Collecting scikit-image>=0.17.2 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading scikit_image-0.25.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+Collecting click>=7.1.2 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting pynetdicom>=1.5.7 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading pynetdicom-3.1.0.dev0-py3-none-any.whl.metadata (24 kB)
+Collecting loguru>=0.5.3 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading loguru-0.8.0-py3-none-any.whl.metadata (23 kB)
+Requirement already satisfied: pandas>=1.1.5 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from platipy==0.4.1->foundation-cancer-image-biomarker) (2.2.3)
+Collecting pymedphys>=0.37.1 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading pymedphys-0.42.0.dev0-py3-none-any.whl.metadata (32 kB)
+Collecting rt-utils>=1.1.4 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading rt_utils-2.5.0-py3-none-any.whl.metadata (15 kB)
+Collecting ipywidgets>=7.6.3 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading ipywidgets-8.1.9-py3-none-any.whl.metadata (2.4 kB)
+Collecting seaborn>=0.11.1 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Using cached seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting fire<0.6.0,>=0.5.0 (from project-lighter==0.0.2a19->foundation-cancer-image-biomarker)
+  Downloading fire-0.5.0.tar.gz (88 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting loguru>=0.5.3 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading loguru-0.6.0-py3-none-any.whl.metadata (21 kB)
+Collecting monai<2.0.0,>=1.3.0 (from project-lighter==0.0.2a19->foundation-cancer-image-biomarker)
+  Downloading monai-1.6.2-py3-none-any.whl.metadata (15 kB)
+Collecting pandas>=1.1.5 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading pandas-1.5.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting tensorboard<3.0.0,>=2.11.2 (from project-lighter==0.0.2a19->foundation-cancer-image-biomarker)
+  Downloading tensorboard-2.22.0-py3-none-any.whl.metadata (1.8 kB)
+Collecting torchmetrics<2.0.0,>=1.2.0 (from project-lighter==0.0.2a19->foundation-cancer-image-biomarker)
+  Downloading torchmetrics-1.9.0-py3-none-any.whl.metadata (23 kB)
+Requirement already satisfied: typing-extensions>=4.2.0 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from pydantic==1.10.13->foundation-cancer-image-biomarker) (4.16.0)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp<4.0.0,>=3.11.12->foundation-cancer-image-biomarker)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp<4.0.0,>=3.11.12->foundation-cancer-image-biomarker)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting async-timeout<6.0,>=4.0 (from aiohttp<4.0.0,>=3.11.12->foundation-cancer-image-biomarker)
+  Downloading async_timeout-5.0.1-py3-none-any.whl.metadata (5.1 kB)
+Collecting attrs>=17.3.0 (from aiohttp<4.0.0,>=3.11.12->foundation-cancer-image-biomarker)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp<4.0.0,>=3.11.12->foundation-cancer-image-biomarker)
+  Downloading frozenlist-1.8.0-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp<4.0.0,>=3.11.12->foundation-cancer-image-biomarker)
+  Downloading multidict-7.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Collecting propcache>=0.2.0 (from aiohttp<4.0.0,>=3.11.12->foundation-cancer-image-biomarker)
+  Downloading propcache-0.5.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp<4.0.0,>=3.11.12->foundation-cancer-image-biomarker)
+  Downloading yarl-1.25.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting cleo>=2.0.0 (from dcmrtstruct2nii<6,>=5->foundation-cancer-image-biomarker)
+  Downloading cleo-2.1.0-py3-none-any.whl.metadata (12 kB)
+Collecting termcolor>=2.2.0 (from dcmrtstruct2nii<6,>=5->foundation-cancer-image-biomarker)
+  Using cached termcolor-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting google-auth<3.0dev,>=2.26.1 (from google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading google_auth-2.63.3-py3-none-any.whl.metadata (6.0 kB)
+Collecting google-api-core<3.0.0dev,>=2.15.0 (from google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading google_api_core-2.45.0-py3-none-any.whl.metadata (3.2 kB)
+Collecting google-cloud-core<3.0dev,>=2.3.0 (from google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading google_cloud_core-2.8.0-py3-none-any.whl.metadata (2.9 kB)
+Collecting google-resumable-media>=2.7.2 (from google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading google_resumable_media-2.11.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting google-crc32c<2.0dev,>=1.0 (from google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading google_crc32c-1.9.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.2 kB)
+Requirement already satisfied: packaging in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from gunicorn<24.0.0,>=23.0.0->foundation-cancer-image-biomarker) (26.4)
+Collecting itk-core==5.4.8 (from itk<6.0.0,>=5.3.0->foundation-cancer-image-biomarker)
+  Downloading itk_core-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (22 kB)
+Collecting itk-numerics==5.4.8 (from itk<6.0.0,>=5.3.0->foundation-cancer-image-biomarker)
+  Downloading itk_numerics-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (22 kB)
+Collecting itk-io==5.4.8 (from itk<6.0.0,>=5.3.0->foundation-cancer-image-biomarker)
+  Downloading itk_io-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (22 kB)
+Collecting itk-filtering==5.4.8 (from itk<6.0.0,>=5.3.0->foundation-cancer-image-biomarker)
+  Downloading itk_filtering-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (22 kB)
+Collecting itk-registration==5.4.8 (from itk<6.0.0,>=5.3.0->foundation-cancer-image-biomarker)
+  Downloading itk_registration-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (22 kB)
+Collecting itk-segmentation==5.4.8 (from itk<6.0.0,>=5.3.0->foundation-cancer-image-biomarker)
+  Downloading itk_segmentation-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (22 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from jinja2<4.0.0,>=3.1.5->foundation-cancer-image-biomarker) (3.0.4)
+Collecting contourpy>=1.0.1 (from matplotlib<4.0.0,>=3.7.1->foundation-cancer-image-biomarker)
+  Using cached contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib<4.0.0,>=3.7.1->foundation-cancer-image-biomarker)
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib<4.0.0,>=3.7.1->foundation-cancer-image-biomarker)
+  Using cached kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.2 kB)
+Requirement already satisfied: pillow>=8 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from matplotlib<4.0.0,>=3.7.1->foundation-cancer-image-biomarker) (12.2.0)
+Collecting pyparsing>=3 (from matplotlib<4.0.0,>=3.7.1->foundation-cancer-image-biomarker)
+  Downloading pyparsing-3.3.4rc1-py3-none-any.whl.metadata (5.8 kB)
+Collecting babel>=2.10 (from mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading babel-2.19.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting backrefs>=5.7.post1 (from mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading backrefs-8.1-py310-none-any.whl.metadata (3.0 kB)
+Collecting colorama>=0.4 (from mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading https://download.pytorch.org/whl/colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Collecting markdown>=3.2 (from mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Using cached markdown-3.10.3-py3-none-any.whl.metadata (5.1 kB)
+Collecting mkdocs-material-extensions>=1.3 (from mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading mkdocs_material_extensions-1.3.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting mkdocs<2,>=1.6 (from mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading mkdocs-1.6.1-py3-none-any.whl.metadata (6.0 kB)
+Collecting paginate>=0.5 (from mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading paginate-0.5.7-py2.py3-none-any.whl.metadata (11 kB)
+Collecting pygments>=2.16 (from mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting pymdown-extensions>=10.2 (from mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading pymdown_extensions-12.3-py3-none-any.whl.metadata (2.9 kB)
+Collecting importlib-resources>=5.12 (from nibabel<6.0.0,>=5.1.0->foundation-cancer-image-biomarker)
+  Downloading importlib_resources-7.1.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting jsonschema<4.0.0,>=3.2.0 (from pydicom-seg<0.5.0,>=0.4.1->foundation-cancer-image-biomarker)
+  Downloading jsonschema-3.2.0-py2.py3-none-any.whl.metadata (7.8 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.32.2->foundation-cancer-image-biomarker)
+  Using cached charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests>=2.32.2->foundation-cancer-image-biomarker)
+  Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting joblib>=1.2.0 (from scikit-learn>=1.5.0->foundation-cancer-image-biomarker)
+  Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn>=1.5.0->foundation-cancer-image-biomarker)
+  Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting distlib<1,>=0.4.3 (from virtualenv>=20.26.6->foundation-cancer-image-biomarker)
+  Downloading distlib-0.4.4-py2.py3-none-any.whl.metadata (5.3 kB)
+Requirement already satisfied: filelock<5,>=3.24.2 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from virtualenv>=20.26.6->foundation-cancer-image-biomarker) (4.1.0)
+Collecting platformdirs<5,>=4.4 (from virtualenv>=20.26.6->foundation-cancer-image-biomarker)
+  Downloading platformdirs-4.12.4-py3-none-any.whl.metadata (5.5 kB)
+Collecting python-discovery>=1.6.1 (from virtualenv>=20.26.6->foundation-cancer-image-biomarker)
+  Downloading python_discovery-1.9.9-py3-none-any.whl.metadata (4.2 kB)
+Collecting GitPython!=3.1.29,>=1.0.0 (from wandb<0.17.0,>=0.16.3->foundation-cancer-image-biomarker)
+  Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+Collecting psutil>=5.0.0 (from wandb<0.17.0,>=0.16.3->foundation-cancer-image-biomarker)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting docker-pycreds>=0.4.0 (from wandb<0.17.0,>=0.16.3->foundation-cancer-image-biomarker)
+  Downloading docker_pycreds-0.4.0-py2.py3-none-any.whl.metadata (1.8 kB)
+Requirement already satisfied: PyYAML in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from wandb<0.17.0,>=0.16.3->foundation-cancer-image-biomarker) (6.0.4)
+Collecting setproctitle (from wandb<0.17.0,>=0.16.3->foundation-cancer-image-biomarker)
+  Downloading setproctitle-1.3.8-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (10 kB)
+Collecting appdirs>=1.4.3 (from wandb<0.17.0,>=0.16.3->foundation-cancer-image-biomarker)
+  Downloading appdirs-1.4.4-py2.py3-none-any.whl.metadata (9.0 kB)
+Collecting protobuf!=4.21.0,<5,>=3.19.0 (from wandb<0.17.0,>=0.16.3->foundation-cancer-image-biomarker)
+  Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl.metadata (541 bytes)
+Collecting crashtest<0.5.0,>=0.4.1 (from cleo>=2.0.0->dcmrtstruct2nii<6,>=5->foundation-cancer-image-biomarker)
+  Downloading crashtest-0.4.1-py3-none-any.whl.metadata (1.1 kB)
+Collecting rapidfuzz<4.0.0,>=3.0.0 (from cleo>=2.0.0->dcmrtstruct2nii<6,>=5->foundation-cancer-image-biomarker)
+  Downloading rapidfuzz-3.13.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (12 kB)
+Collecting gitdb<5,>=4.0.1 (from GitPython!=3.1.29,>=1.0.0->wandb<0.17.0,>=0.16.3->foundation-cancer-image-biomarker)
+  Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+Collecting googleapis-common-protos<2.0.0,>=1.69.2 (from google-api-core<3.0.0dev,>=2.15.0->google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+INFO: pip is looking at multiple versions of google-api-core to determine which version is compatible with other requirements. This could take a while.
+Collecting google-api-core<3.0.0dev,>=2.15.0 (from google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading google_api_core-2.44.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.43.2-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.43.1-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.43.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.42.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.41.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.40.0-py3-none-any.whl.metadata (3.2 kB)
+INFO: pip is still looking at multiple versions of google-api-core to determine which version is compatible with other requirements. This could take a while.
+  Downloading google_api_core-2.39.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.38.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.37.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.36.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.34.0-py3-none-any.whl.metadata (2.9 kB)
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+  Downloading google_api_core-2.33.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.32.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.31.0-py3-none-any.whl.metadata (3.2 kB)
+  Downloading google_api_core-2.30.3-py3-none-any.whl.metadata (3.1 kB)
+Collecting proto-plus<2.0.0,>=1.22.3 (from google-api-core<3.0.0dev,>=2.15.0->google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading proto_plus-1.29.0-py3-none-any.whl.metadata (2.2 kB)
+Collecting pyasn1-modules>=0.2.1 (from google-auth<3.0dev,>=2.26.1->google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting cryptography>=38.0.3 (from google-auth<3.0dev,>=2.26.1->google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading cryptography-51.0.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.5 kB)
+Collecting omegaconf<2.5.0.dev0,>=2.4.1rc1 (from hydra-core>=1.0.0->lightly==1.4.19->foundation-cancer-image-biomarker)
+  Downloading omegaconf-2.4.1rc4-py3-none-any.whl.metadata (4.8 kB)
+Collecting comm>=0.1.3 (from ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading comm-0.2.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting ipython>=6.1.0 (from ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading ipython-8.39.0-py3-none-any.whl.metadata (5.1 kB)
+Collecting traitlets>=4.3.1 (from ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)
+Collecting widgetsnbextension~=4.0.16 (from ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading widgetsnbextension-4.0.16-py3-none-any.whl.metadata (1.6 kB)
+Collecting jupyterlab_widgets~=3.0.17 (from ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading jupyterlab_widgets-3.0.17-py3-none-any.whl.metadata (20 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.2.0->scikit-learn>=1.5.0->foundation-cancer-image-biomarker)
+  Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting pyrsistent>=0.14.0 (from jsonschema<4.0.0,>=3.2.0->pydicom-seg<0.5.0,>=0.4.1->foundation-cancer-image-biomarker)
+  Downloading pyrsistent-0.20.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (27 kB)
+Collecting ghp-import>=1.0 (from mkdocs<2,>=1.6->mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading ghp_import-2.1.0-py3-none-any.whl.metadata (7.2 kB)
+Collecting mergedeep>=1.3.4 (from mkdocs<2,>=1.6->mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading mergedeep-1.3.4-py3-none-any.whl.metadata (4.3 kB)
+Collecting mkdocs-get-deps>=0.2.0 (from mkdocs<2,>=1.6->mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading mkdocs_get_deps-0.2.2-py3-none-any.whl.metadata (4.0 kB)
+Collecting pathspec>=0.11.1 (from mkdocs<2,>=1.6->mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Collecting pyyaml-env-tag>=0.1 (from mkdocs<2,>=1.6->mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading pyyaml_env_tag-1.1-py3-none-any.whl.metadata (5.5 kB)
+Collecting watchdog>=2.0 (from mkdocs<2,>=1.6->mkdocs-material>=9.5.32->foundation-cancer-image-biomarker)
+  Downloading watchdog-6.0.0-py3-none-manylinux2014_x86_64.whl.metadata (44 kB)
+INFO: pip is looking at multiple versions of monai to determine which version is compatible with other requirements. This could take a while.
+Collecting monai<2.0.0,>=1.3.0 (from project-lighter==0.0.2a19->foundation-cancer-image-biomarker)
+  Downloading monai-1.6.1-py3-none-any.whl.metadata (15 kB)
+  Downloading monai-1.6.1rc0-py3-none-any.whl.metadata (15 kB)
+  Downloading monai-1.6.0-202606221745-py3-none-any.whl.metadata (14 kB)
+  Downloading monai-1.5.2-py3-none-any.whl.metadata (13 kB)
+Requirement already satisfied: pytz>=2020.1 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from pandas>=1.1.5->platipy==0.4.1->foundation-cancer-image-biomarker) (2026.6)
+Collecting tomlkit (from pymedphys>=0.37.1->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+INFO: pip is looking at multiple versions of pynetdicom to determine which version is compatible with other requirements. This could take a while.
+Collecting pynetdicom>=1.5.7 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading pynetdicom-3.0.4-py3-none-any.whl.metadata (24 kB)
+  Downloading pynetdicom-3.0.3-py3-none-any.whl.metadata (24 kB)
+  Downloading pynetdicom-3.0.1-py3-none-any.whl.metadata (24 kB)
+  Downloading pynetdicom-3.0.0-py3-none-any.whl.metadata (24 kB)
+  Downloading pynetdicom-2.1.1-py3-none-any.whl.metadata (23 kB)
+Requirement already satisfied: tzdata in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from python-dateutil>=2.5.3->lightly==1.4.19->foundation-cancer-image-biomarker) (2026.6)
+Requirement already satisfied: fsspec>=2022.5.0 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from fsspec[http]>=2022.5.0->pytorch-lightning>=1.0.4->lightly==1.4.19->foundation-cancer-image-biomarker) (2026.9.0)
+Collecting lightning-utilities>=0.10.0 (from pytorch-lightning>=1.0.4->lightly==1.4.19->foundation-cancer-image-biomarker)
+  Downloading lightning_utilities-0.15.3-py3-none-any.whl.metadata (5.5 kB)
+Collecting opencv-python-headless>=4.0.0 (from rt-utils>=1.1.4->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (20 kB)
+INFO: pip is looking at multiple versions of scikit-image to determine which version is compatible with other requirements. This could take a while.
+Collecting scikit-image>=0.17.2 (from platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading scikit_image-0.25.2rc0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+  Downloading scikit_image-0.25.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+  Downloading scikit_image-0.25.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+  Downloading scikit_image-0.25.0rc2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+  Downloading scikit_image-0.25.0rc1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+Requirement already satisfied: networkx>=3.0 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from scikit-image>=0.17.2->platipy==0.4.1->foundation-cancer-image-biomarker) (3.4.2)
+Collecting imageio!=2.35.0,>=2.33 (from scikit-image>=0.17.2->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading imageio-2.38.0-py3-none-any.whl.metadata (9.7 kB)
+Collecting tifffile>=2022.8.12 (from scikit-image>=0.17.2->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading tifffile-2025.5.10-py3-none-any.whl.metadata (31 kB)
+Collecting lazy-loader>=0.4 (from scikit-image>=0.17.2->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Collecting absl-py>=0.4 (from tensorboard<3.0.0,>=2.11.2->project-lighter==0.0.2a19->foundation-cancer-image-biomarker)
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting grpcio<2.0,>=1.74.0 (from tensorboard<3.0.0,>=2.11.2->project-lighter==0.0.2a19->foundation-cancer-image-biomarker)
+  Downloading grpcio-1.86.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+INFO: pip is looking at multiple versions of tensorboard to determine which version is compatible with other requirements. This could take a while.
+Collecting tensorboard<3.0.0,>=2.11.2 (from project-lighter==0.0.2a19->foundation-cancer-image-biomarker)
+  Using cached tensorboard-2.21.0-py3-none-any.whl.metadata (1.8 kB)
+  Downloading tensorboard-2.20.0-py3-none-any.whl.metadata (1.8 kB)
+Collecting tensorboard-data-server<0.8.0,>=0.7.0 (from tensorboard<3.0.0,>=2.11.2->project-lighter==0.0.2a19->foundation-cancer-image-biomarker)
+  Using cached tensorboard_data_server-0.7.2-py3-none-any.whl.metadata (1.1 kB)
+Requirement already satisfied: sympy==1.13.1 in /home/biswabandhurj/.conda/envs/nsclc-fmcib/lib/python3.10/site-packages (from torch->lightly==1.4.19->foundation-cancer-image-biomarker) (1.13.1)
+Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth<3.0dev,>=2.26.1->google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->GitPython!=3.1.29,>=1.0.0->wandb<0.17.0,>=0.16.3->foundation-cancer-image-biomarker)
+  Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+INFO: pip is looking at multiple versions of googleapis-common-protos to determine which version is compatible with other requirements. This could take a while.
+Collecting googleapis-common-protos<2.0.0,>=1.63.2 (from google-api-core<3.0.0dev,>=2.15.0->google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading googleapis_common_protos-1.75.5-py3-none-any.whl.metadata (8.5 kB)
+  Downloading googleapis_common_protos-1.75.4-py3-none-any.whl.metadata (8.5 kB)
+  Downloading googleapis_common_protos-1.75.3-py3-none-any.whl.metadata (8.5 kB)
+  Downloading googleapis_common_protos-1.75.2-py3-none-any.whl.metadata (8.5 kB)
+  Downloading googleapis_common_protos-1.75.1-py3-none-any.whl.metadata (8.5 kB)
+  Downloading googleapis_common_protos-1.75.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting decorator (from ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading decorator-5.3.2-py3-none-any.whl.metadata (4.1 kB)
+Collecting exceptiongroup (from ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Using cached exceptiongroup-1.3.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting jedi>=0.16 (from ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading jedi-0.20.1-py2.py3-none-any.whl.metadata (23 kB)
+Collecting matplotlib-inline (from ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading matplotlib_inline-0.2.2-py3-none-any.whl.metadata (2.4 kB)
+Collecting pexpect>4.3 (from ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading pexpect-4.9.0-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting prompt_toolkit<3.1.0,>=3.0.41 (from ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)
+Collecting stack_data (from ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading stack_data-0.6.3-py3-none-any.whl.metadata (18 kB)
+INFO: pip is looking at multiple versions of opencv-python-headless to determine which version is compatible with other requirements. This could take a while.
+Collecting opencv-python-headless>=4.0.0 (from rt-utils>=1.1.4->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Using cached opencv_python_headless-5.0.0.93-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python_headless-4.14.0.94-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python_headless-4.13.0.92-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python_headless-4.13.0.90-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (19 kB)
+  Using cached opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+INFO: pip is looking at multiple versions of proto-plus to determine which version is compatible with other requirements. This could take a while.
+Collecting proto-plus<2.0.0,>=1.22.3 (from google-api-core<3.0.0dev,>=2.15.0->google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading proto_plus-1.28.4-py3-none-any.whl.metadata (2.2 kB)
+  Downloading proto_plus-1.28.3-py3-none-any.whl.metadata (2.2 kB)
+  Downloading proto_plus-1.28.2-py3-none-any.whl.metadata (2.2 kB)
+Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth<3.0dev,>=2.26.1->google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth<3.0dev,>=2.26.1->google-cloud-storage<3.0.0,>=2.9.0->foundation-cancer-image-biomarker)
+  Downloading pycparser-3.11-py3-none-any.whl.metadata (8.2 kB)
+Collecting parso<0.9.0,>=0.8.7 (from jedi>=0.16->ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading parso-0.8.7-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting ptyprocess>=0.5 (from pexpect>4.3->ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading ptyprocess-0.7.0-py2.py3-none-any.whl.metadata (1.3 kB)
+Collecting wcwidth>=0.1.4 (from prompt_toolkit<3.1.0,>=3.0.41->ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Using cached wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (26 kB)
+Collecting executing>=1.2.0 (from stack_data->ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading executing-2.3.0-py3-none-any.whl.metadata (9.1 kB)
+Collecting asttokens>=2.1.0 (from stack_data->ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading asttokens-3.0.2-py3-none-any.whl.metadata (5.7 kB)
+Collecting pure-eval (from stack_data->ipython>=6.1.0->ipywidgets>=7.6.3->platipy==0.4.1->foundation-cancer-image-biomarker)
+  Downloading pure_eval-0.2.4-py3-none-any.whl.metadata (6.4 kB)
+Downloading foundation_cancer_image_biomarker-1.0.1a8-py3-none-any.whl (44 kB)
+Downloading lightly-1.4.19-py3-none-any.whl (662 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 662.6/662.6 kB 5.6 MB/s eta 0:00:00
+Downloading platipy-0.4.1-py3-none-any.whl (180 kB)
+Downloading project_lighter-0.0.2a19-py3-none-any.whl (25 kB)
+Downloading pydantic-1.10.13-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 18.8 MB/s eta 0:00:00
+Downloading scipy-1.10.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (34.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.4/34.4 MB 44.0 MB/s eta 0:00:00
+Downloading aiohttp-3.14.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 35.3 MB/s eta 0:00:00
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+Downloading google_cloud_storage-2.19.0-py2.py3-none-any.whl (131 kB)
+Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+Downloading itk-5.4.8-cp310-cp310-manylinux2014_x86_64.whl (16 kB)
+Downloading itk_core-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (82.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 82.8/82.8 MB 2.5 MB/s eta 0:00:00
+Downloading itk_filtering-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (69.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.2/69.2 MB 2.4 MB/s eta 0:00:00
+Downloading itk_io-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (27.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 27.7/27.7 MB 2.4 MB/s eta 0:00:00
+Downloading itk_numerics-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (57.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.9/57.9 MB 3.2 MB/s eta 0:00:00
+Downloading itk_registration-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (28.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 28.8/28.8 MB 2.1 MB/s eta 0:00:00
+Downloading itk_segmentation-5.4.8-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (16.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.3/16.3 MB 2.5 MB/s eta 0:00:00
+Using cached matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+Downloading mkdocs_material-9.7.7-py3-none-any.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 7.3 MB/s eta 0:00:00
+Downloading nibabel-5.4.2-py3-none-any.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 7.2 MB/s eta 0:00:00
+Downloading pip-25.3-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 6.9 MB/s eta 0:00:00
+Downloading pydicom_seg-0.4.1-py3-none-any.whl (27 kB)
+Downloading pynrrd-1.1.4-py3-none-any.whl (21 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.7 MB)
+Downloading sentry_sdk-3.1.0b3-py3-none-any.whl (483 kB)
+Downloading sqlalchemy-2.1.0b3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 7.3 MB/s eta 0:00:00
+Downloading thedicomsort-1.0.1-py3-none-any.whl (8.2 kB)
+Downloading tornado-6.5.10-cp39-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (467 kB)
+Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading virtualenv-21.15.14-py3-none-any.whl (5.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.8/5.8 MB 7.4 MB/s eta 0:00:00
+Downloading wandb-0.16.6-py3-none-any.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 7.1 MB/s eta 0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading aenum-3.1.17-py3-none-any.whl (165 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading appdirs-1.4.4-py2.py3-none-any.whl (9.6 kB)
+Downloading async_timeout-5.0.1-py3-none-any.whl (6.2 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading babel-2.19.0-py3-none-any.whl (11.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.0/11.0 MB 7.8 MB/s eta 0:00:00
+Downloading backrefs-8.1-py310-none-any.whl (380 kB)
+Using cached charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading cleo-2.1.0-py3-none-any.whl (78 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading distlib-0.4.4-py2.py3-none-any.whl (472 kB)
+Downloading docker_pycreds-0.4.0-py2.py3-none-any.whl (9.0 kB)
+Downloading frozenlist-1.8.0-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (219 kB)
+Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+Downloading google_api_core-2.30.3-py3-none-any.whl (173 kB)
+Downloading google_auth-2.63.3-py3-none-any.whl (275 kB)
+Downloading google_cloud_core-2.8.0-py3-none-any.whl (31 kB)
+Downloading google_crc32c-1.9.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (37 kB)
+Downloading google_resumable_media-2.11.0-py3-none-any.whl (81 kB)
+Downloading hydra_core-1.4.0rc3-py3-none-any.whl (198 kB)
+Using cached idna-3.21-py3-none-any.whl (69 kB)
+Downloading importlib_resources-7.1.0-py3-none-any.whl (37 kB)
+Downloading ipywidgets-8.1.9-py3-none-any.whl (140 kB)
+Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading jsonschema-3.2.0-py2.py3-none-any.whl (56 kB)
+Using cached kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+Downloading lightly_utils-0.0.2-py3-none-any.whl (6.4 kB)
+Downloading loguru-0.6.0-py3-none-any.whl (58 kB)
+Using cached markdown-3.10.3-py3-none-any.whl (110 kB)
+Downloading mkdocs-1.6.1-py3-none-any.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 6.0 MB/s eta 0:00:00
+Downloading mkdocs_material_extensions-1.3.1-py3-none-any.whl (8.7 kB)
+Downloading monai-1.5.2-py3-none-any.whl (2.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 6.0 MB/s eta 0:00:00
+Downloading multidict-7.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (464 kB)
+Downloading paginate-0.5.7-py2.py3-none-any.whl (13 kB)
+Downloading pandas-1.5.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 7.1 MB/s eta 0:00:00
+Downloading platformdirs-4.12.4-py3-none-any.whl (32 kB)
+Downloading propcache-0.5.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (224 kB)
+Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl (295 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Downloading pymdown_extensions-12.3-py3-none-any.whl (277 kB)
+Downloading pymedphys-0.42.0.dev0-py3-none-any.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 4.7 MB/s eta 0:00:00
+Downloading pynetdicom-2.1.1-py3-none-any.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 7.1 MB/s eta 0:00:00
+Downloading pyparsing-3.3.4rc1-py3-none-any.whl (124 kB)
+Downloading python_discovery-1.9.9-py3-none-any.whl (100 kB)
+Downloading pytorch_lightning-2.6.6-py3-none-any.whl (853 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 853.0/853.0 kB 6.7 MB/s eta 0:00:00
+Downloading rt_utils-2.5.0-py3-none-any.whl (45 kB)
+Downloading scikit_image-0.25.0rc1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.8/14.8 MB 2.3 MB/s eta 0:00:00
+Using cached seaborn-0.13.2-py3-none-any.whl (294 kB)
+Downloading tensorboard-2.20.0-py3-none-any.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 7.8 MB/s eta 0:00:00
+Using cached termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading torchmetrics-1.9.0-py3-none-any.whl (983 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 983.4/983.4 kB 6.6 MB/s eta 0:00:00
+Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading vtk-9.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (139.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 139.6/139.6 MB 6.5 MB/s eta 0:00:00
+Downloading yarl-1.25.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (118 kB)
+Downloading setproctitle-1.3.8-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (31 kB)
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading comm-0.2.3-py3-none-any.whl (7.3 kB)
+Downloading crashtest-0.4.1-py3-none-any.whl (7.6 kB)
+Downloading cryptography-51.0.1-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 13.0 MB/s eta 0:00:00
+Downloading ghp_import-2.1.0-py3-none-any.whl (11 kB)
+Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+Downloading googleapis_common_protos-1.75.0-py3-none-any.whl (300 kB)
+Downloading grpcio-1.86.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 14.4 MB/s eta 0:00:00
+Downloading imageio-2.38.0-py3-none-any.whl (328 kB)
+Downloading ipython-8.39.0-py3-none-any.whl (831 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 831.8/831.8 kB 12.4 MB/s eta 0:00:00
+Downloading jupyterlab_widgets-3.0.17-py3-none-any.whl (217 kB)
+Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Downloading lightning_utilities-0.15.3-py3-none-any.whl (31 kB)
+Downloading mergedeep-1.3.4-py3-none-any.whl (6.4 kB)
+Downloading mkdocs_get_deps-0.2.2-py3-none-any.whl (9.6 kB)
+Downloading omegaconf-2.4.1rc4-py3-none-any.whl (267 kB)
+Using cached opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (50.0 MB)
+Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+Downloading proto_plus-1.28.2-py3-none-any.whl (50 kB)
+Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+Downloading pyrsistent-0.20.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (117 kB)
+Downloading pyyaml_env_tag-1.1-py3-none-any.whl (4.7 kB)
+Downloading rapidfuzz-3.13.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 14.3 MB/s eta 0:00:00
+Using cached tensorboard_data_server-0.7.2-py3-none-any.whl (2.4 kB)
+Downloading tifffile-2025.5.10-py3-none-any.whl (226 kB)
+Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+Downloading watchdog-6.0.0-py3-none-manylinux2014_x86_64.whl (79 kB)
+Downloading widgetsnbextension-4.0.16-py3-none-any.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 14.5 MB/s eta 0:00:00
+Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+Downloading jedi-0.20.1-py2.py3-none-any.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 16.3 MB/s eta 0:00:00
+Downloading pexpect-4.9.0-py2.py3-none-any.whl (63 kB)
+Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+Downloading decorator-5.3.2-py3-none-any.whl (11 kB)
+Using cached exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+Downloading matplotlib_inline-0.2.2-py3-none-any.whl (9.5 kB)
+Downloading stack_data-0.6.3-py3-none-any.whl (24 kB)
+Downloading asttokens-3.0.2-py3-none-any.whl (28 kB)
+Downloading executing-2.3.0-py3-none-any.whl (29 kB)
+Downloading parso-0.8.7-py2.py3-none-any.whl (107 kB)
+Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+Using cached wcwidth-0.9.6-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (827 kB)
+Downloading pure_eval-0.2.4-py3-none-any.whl (11 kB)
+Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+Building wheels for collected packages: dcmrtstruct2nii, wget, fire
+  Building wheel for dcmrtstruct2nii (setup.py): started
+  Building wheel for dcmrtstruct2nii (setup.py): finished with status 'done'
+  Created wheel for dcmrtstruct2nii: filename=dcmrtstruct2nii-5-py3-none-any.whl size=22160 sha256=36a6c34b440c06b713ce82ae3b8d0f45a3cecb54e80a3f650fa79fb300b4c1c6
+  Stored in directory: /home/biswabandhurj/.cache/pip/wheels/a1/3f/60/edde31fab0e70b09140fa5f2b94a66eefa181f48f0b129a3a1
+  Building wheel for wget (setup.py): started
+  Building wheel for wget (setup.py): finished with status 'done'
+  Created wheel for wget: filename=wget-3.2-py3-none-any.whl size=9687 sha256=59b5a41c4dffb403655b1bdd6b33e8a46ac703f29eda0bb70052294e949b6c5a
+  Stored in directory: /home/biswabandhurj/.cache/pip/wheels/8b/f1/7f/5c94f0a7a505ca1c81cd1d9208ae2064675d97582078e6c769
+  Building wheel for fire (setup.py): started
+  Building wheel for fire (setup.py): finished with status 'done'
+  Created wheel for fire: filename=fire-0.5.0-py2.py3-none-any.whl size=117018 sha256=ac2de9d89403ea234d079767a384b34c4eb65a6e2a54c93d1a47de05d23e2529
+  Stored in directory: /home/biswabandhurj/.cache/pip/wheels/90/d4/f7/9404e5db0116bd4d43e5666eaa3e70ab53723e1e3ea40c9a95
+Successfully built dcmrtstruct2nii wget fire
+Installing collected packages: wget, pure-eval, ptyprocess, paginate, distlib, appdirs, aenum, zipp, widgetsnbextension, werkzeug, wcwidth, watchdog, urllib3, traitlets, tqdm, tornado, tomlkit, tifffile, threadpoolctl, termcolor, tensorboard-data-server, sqlalchemy, smmap, setproctitle, scipy, rapidfuzz, pyyaml-env-tag, python-discovery, pyrsistent, pyparsing, pynrrd, pynetdicom, pygments, pydantic, pycparser, pyasn1, psutil, protobuf, propcache, platformdirs, pip, pexpect, pathspec, parso, opencv-python-headless, omegaconf, multidict, mkdocs-material-extensions, mergedeep, markdown, loguru, lightning-utilities, lightly-utils, lazy-loader, kiwisolver, jupyterlab_widgets, itk-core, importlib-resources, imageio, idna, gunicorn, grpcio, google-crc32c, frozenlist, fonttools, executing, exceptiongroup, docker-pycreds, decorator, cycler, crashtest, contourpy, comm, colorama, cloudpickle, click, charset_normalizer, certifi, backrefs, babel, attrs, async-timeout, asttokens, aiohappyeyeballs, absl-py, yarl, virtualenv, thedicomsort, tensorboard, stack_data, sentry-sdk, scikit-image, rt-utils, requests, pymedphys, pymdown-extensions, pyasn1-modules, proto-plus, prompt_toolkit, pandas, nibabel, mkdocs-get-deps, matplotlib-inline, matplotlib, jsonschema, joblib, jedi, itk-numerics, itk-io, hydra-core, googleapis-common-protos, google-resumable-media, gitdb, ghp-import, fire, cleo, cffi, aiosignal, vtk, torchmetrics, seaborn, scikit-learn, pydicom-seg, monai, mkdocs, itk-filtering, ipython, GitPython, dcmrtstruct2nii, cryptography, aiohttp, wandb, mkdocs-material, itk-segmentation, itk-registration, ipywidgets, google-auth, pytorch-lightning, platipy, itk, google-api-core, lightly, google-cloud-core, project-lighter, google-cloud-storage, foundation-cancer-image-biomarker
+  Attempting uninstall: pip
+    Found existing installation: pip 24.3.1
+    Uninstalling pip-24.3.1:
+      Successfully uninstalled pip-24.3.1
+  Attempting uninstall: pandas
+    Found existing installation: pandas 2.2.3
+    Uninstalling pandas-2.2.3:
+      Successfully uninstalled pandas-2.2.3
+Successfully installed GitPython-3.2.1 absl-py-2.5.1 aenum-3.1.17 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 appdirs-1.4.4 asttokens-3.0.2 async-timeout-5.0.1 attrs-26.1.0 babel-2.19.0 backrefs-8.1 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cleo-2.1.0 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 comm-0.2.3 contourpy-1.3.2 crashtest-0.4.1 cryptography-51.0.1 cycler-0.12.1 dcmrtstruct2nii-5 decorator-5.3.2 distlib-0.4.4 docker-pycreds-0.4.0 exceptiongroup-1.3.2 executing-2.3.0 fire-0.5.0 fonttools-4.65.0 foundation-cancer-image-biomarker-1.0.1a8 frozenlist-1.8.0 ghp-import-2.1.0 gitdb-4.0.12 google-api-core-2.30.3 google-auth-2.63.3 google-cloud-core-2.8.0 google-cloud-storage-2.19.0 google-crc32c-1.9.1 google-resumable-media-2.11.0 googleapis-common-protos-1.75.0 grpcio-1.86.0 gunicorn-23.0.0 hydra-core-1.4.0rc3 idna-3.21 imageio-2.38.0 importlib-resources-7.1.0 ipython-8.39.0 ipywidgets-8.1.9 itk-5.4.8 itk-core-5.4.8 itk-filtering-5.4.8 itk-io-5.4.8 itk-numerics-5.4.8 itk-registration-5.4.8 itk-segmentation-5.4.8 jedi-0.20.1 joblib-1.6.0 jsonschema-3.2.0 jupyterlab_widgets-3.0.17 kiwisolver-1.5.1 lazy-loader-0.6 lightly-1.4.19 lightly-utils-0.0.2 lightning-utilities-0.15.3 loguru-0.6.0 markdown-3.10.3 matplotlib-3.10.9 matplotlib-inline-0.2.2 mergedeep-1.3.4 mkdocs-1.6.1 mkdocs-get-deps-0.2.2 mkdocs-material-9.7.7 mkdocs-material-extensions-1.3.1 monai-1.5.2 multidict-7.1.0 nibabel-5.4.2 omegaconf-2.4.1rc4 opencv-python-headless-4.11.0.86 paginate-0.5.7 pandas-1.5.3 parso-0.8.7 pathspec-1.1.1 pexpect-4.9.0 pip-25.3 platformdirs-4.12.4 platipy-0.4.1 project-lighter-0.0.2a19 prompt_toolkit-3.0.53 propcache-0.5.4 proto-plus-1.28.2 protobuf-4.25.9 psutil-7.2.2 ptyprocess-0.7.0 pure-eval-0.2.4 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.11 pydantic-1.10.13 pydicom-seg-0.4.1 pygments-2.21.0 pymdown-extensions-12.3 pymedphys-0.42.0.dev0 pynetdicom-2.1.1 pynrrd-1.1.4 pyparsing-3.3.4rc1 pyrsistent-0.20.0 python-discovery-1.9.9 pytorch-lightning-2.6.6 pyyaml-env-tag-1.1 rapidfuzz-3.13.0 requests-2.34.2 rt-utils-2.5.0 scikit-image-0.25.0rc1 scikit-learn-1.7.2 scipy-1.10.0 seaborn-0.13.2 sentry-sdk-3.1.0b3 setproctitle-1.3.8 smmap-5.0.3 sqlalchemy-2.1.0b3 stack_data-0.6.3 tensorboard-2.20.0 tensorboard-data-server-0.7.2 termcolor-3.3.0 thedicomsort-1.0.1 threadpoolctl-3.8.0 tifffile-2025.5.10 tomlkit-0.15.3 torchmetrics-1.9.0 tornado-6.5.10 tqdm-4.70.1 traitlets-5.16.1 urllib3-2.8.0 virtualenv-21.15.14 vtk-9.7.2 wandb-0.16.6 watchdog-6.0.0 wcwidth-0.9.6 werkzeug-3.1.9 wget-3.2 widgetsnbextension-4.0.16 yarl-1.25.1 zipp-4.1.2
+FMCIB env OK
+Setup finished.

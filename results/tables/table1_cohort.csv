@@ -1,0 +1,21 @@
+variable,All with clinical data,EGFR cohort,RFS cohort
+N,211,94,117
+"Age, median (IQR)",68 (64-75),68 (64-76),69 (64-76)
+"Male, n (%)",135 (64%),70 (74%),88 (75%)
+"Smoking never, n (%)",48 (23%),13 (14%),17 (15%)
+"Smoking former, n (%)",130 (62%),62 (66%),76 (65%)
+"Smoking current, n (%)",33 (16%),19 (20%),24 (21%)
+"Histology adenocarcinoma, n (%)",172 (82%),75 (80%),88 (75%)
+"Histology squamous, n (%)",35 (17%),16 (17%),26 (22%)
+"Histology other, n (%)",4 (2%),3 (3%),3 (3%)
+"pT1, n",71,41,52
+"pT2, n",57,36,44
+"pT3, n",21,9,11
+"pT4, n",7,5,5
+"pN+ , n (%)",33 (16%),21 (22%),22 (19%)
+EGFR mutant / wild-type / unknown,43 / 129 / 39,18 / 76 / 0,18 / 76 / 23
+KRAS mutant / wild-type / unknown,38 / 133 / 40,20 / 73 / 1,21 / 74 / 22
+Recurrence or death events,87,43,53
+Deaths,63,33,41
+"Follow-up, median days (reverse KM)",1521,1856,1849
+"Adjuvant therapy, n (%)",49 (23%),28 (30%),29 (25%)
