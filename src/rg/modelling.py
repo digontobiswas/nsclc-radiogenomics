@@ -154,6 +154,19 @@ def fused_pre(colmap: dict[str, list[str]], cfg: dict) -> ColumnTransformer:
 # ----------------------------------------------------------------------------- classifiers
 
 
+class MarginSVC(SVC):
+    """RBF SVM whose predict_proba is the logistic of the decision function.
+
+    SVC(probability=True) fits Platt scaling with an internal 5-fold CV, which on ~75 training
+    cases with 15 positives can flip the ranking (it gave AUC 0.18 for the clinical block while
+    the margin itself ranks correctly). A monotone map of the margin keeps the ranking exact.
+    """
+
+    def predict_proba(self, X):
+        p = 1.0 / (1.0 + np.exp(-self.decision_function(X)))
+        return np.column_stack([1 - p, p])
+
+
 def make_learner(name: str, cfg: dict, seed: int):
     inner = StratifiedKFold(cfg["modelling"]["inner_folds"], shuffle=True, random_state=seed)
     if name == "lr":
@@ -164,7 +177,7 @@ def make_learner(name: str, cfg: dict, seed: int):
         return RandomForestClassifier(n_estimators=300, min_samples_leaf=3, max_features="sqrt",
                                       class_weight="balanced_subsample", n_jobs=1, random_state=seed)
     if name == "svm":
-        return GridSearchCV(SVC(kernel="rbf", probability=True, class_weight="balanced", random_state=seed),
+        return GridSearchCV(MarginSVC(kernel="rbf", class_weight="balanced", random_state=seed),
                             {"C": [0.1, 1.0, 10.0]}, cv=inner, scoring="roc_auc", n_jobs=1)
     raise ValueError(name)
 
