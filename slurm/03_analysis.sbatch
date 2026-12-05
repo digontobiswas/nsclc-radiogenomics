@@ -16,11 +16,12 @@ step () {  # step <output-that-marks-done> <command...>
   local done_file="$1"; shift
   if [ -z "${FORCE:-}" ] && [ -e "$done_file" ]; then echo "[skip] $* ($done_file exists)"; return 0; fi
   echo "[run ] $*  ($(date +%H:%M:%S))"; "$@"
+  case "$done_file" in */.done_*) touch "$done_file" ;; esac
 }
 step $R/features/G_pathways.csv            python scripts/04_omics_clinical.py
 step $R/aim1/aim1_summary.json             python scripts/05_concepts_radiogenomics.py
-step $R/figures/fig4_egfr.png              python scripts/06_egfr.py --n-perm ${NPERM:-200}
-step $R/figures/fig5_survival.png          python scripts/07_survival.py --n-perm ${NPERM:-200}
+step $R/egfr/.done_stack_v2                python scripts/06_egfr.py --n-perm ${NPERM:-200}
+step $R/rfs/.done_stack_v2                 python scripts/07_survival.py --n-perm ${NPERM:-200}
 step $R/figures/fig5_survival_os.png       python scripts/07_survival.py --endpoint os --n-perm 0 --skip-ablation || true
 step $R/figures/fig7_explainability.png    python scripts/08_explainability.py
 step $R/figures/fig7b_concept_saliency.png python scripts/10_imaging_figures.py

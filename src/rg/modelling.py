@@ -182,6 +182,44 @@ def make_learner(name: str, cfg: dict, seed: int):
     raise ValueError(name)
 
 
+# Bump when a fusion's code changes so cached CV results for it are recomputed.
+FUSION_VERSION = {"early": 1, "vote": 1, "late": 1, "stack": 2}
+
+
+class NonNegLogistic(ClassifierMixin, BaseEstimator):
+    """Stacking meta-learner: logistic regression whose member weights are constrained >= 0.
+
+    With weak blocks and ~75 training cases, inner-CV predictions of a null block are slightly
+    ANTI-correlated with the label (the held-out case is missing from its own training class).
+    An unconstrained meta-learner then gives that block a negative weight, which flips its
+    ranking on the outer test fold and pushes the stacked AUC below 0.5. Members with a negative
+    weight are dropped and the model refitted; if none remain, members are averaged.
+    """
+
+    def __init__(self, C=1.0):
+        self.C = C
+
+    def fit(self, X, y):
+        X = np.asarray(X, float)
+        self.classes_ = np.unique(y)
+        keep = np.arange(X.shape[1])
+        while len(keep):
+            m = LogisticRegression(C=self.C, class_weight="balanced").fit(X[:, keep], y)
+            if (m.coef_[0] >= 0).all():
+                break
+            keep = keep[m.coef_[0] > 0]
+        self.keep_, self.model_ = keep, (m if len(keep) else None)
+        return self
+
+    def predict_proba(self, X):
+        X = np.asarray(X, float)
+        p = self.model_.predict_proba(X[:, self.keep_])[:, 1] if self.model_ is not None else X.mean(axis=1)
+        return np.column_stack([1 - p, p])
+
+    def predict(self, X):
+        return self.classes_[(self.predict_proba(X)[:, 1] >= 0.5).astype(int)]
+
+
 def make_classifier(colmap: dict[str, list[str]], learner: str, fusion: str, cfg: dict, seed: int):
     """fusion: 'early' (concatenate preprocessed blocks), 'vote' (soft vote of per-block models),
     'stack' (stacked generalisation with logistic meta-learner on inner-CV probabilities)."""
@@ -192,7 +230,7 @@ def make_classifier(colmap: dict[str, list[str]], learner: str, fusion: str, cfg
     if fusion == "vote":
         return VotingClassifier(ests, voting="soft", n_jobs=1)
     if fusion == "stack":
-        return StackingClassifier(ests, final_estimator=LogisticRegression(C=1.0, class_weight="balanced"),
+        return StackingClassifier(ests, final_estimator=NonNegLogistic(C=1.0),
                                   cv=StratifiedKFold(cfg["modelling"]["inner_folds"], shuffle=True, random_state=seed),
                                   stack_method="predict_proba", n_jobs=1)
     raise ValueError(fusion)
@@ -345,12 +383,21 @@ class StackedSurv(LateFusionSurv):
                 mm = clone(m).fit(X.iloc[tr], y[tr])
                 r_tr = mm.predict(X.iloc[tr])
                 Z[va, j] = (mm.predict(X.iloc[va]) - r_tr.mean()) / (r_tr.std() + 1e-9)
-        self.meta_ = CoxPHSurvivalAnalysis(alpha=1.0).fit(Z, y)
+        # non-negative member weights (see NonNegLogistic for why): drop members with a
+        # negative Cox coefficient and refit; with none left fall back to the plain average.
+        keep = np.arange(Z.shape[1])
+        while len(keep):
+            meta = CoxPHSurvivalAnalysis(alpha=1.0).fit(Z[:, keep], y)
+            if (meta.coef_ >= 0).all():
+                break
+            keep = keep[meta.coef_ > 0]
+        self.keep_, self.meta_ = keep, (meta if len(keep) else None)
         super().fit(X, y)
         return self
 
     def predict(self, X):
-        return self.meta_.predict(self.member_risks(X))
+        R = self.member_risks(X)
+        return self.meta_.predict(R[:, self.keep_]) if self.meta_ is not None else R.mean(axis=1)
 
 
 def make_survival(colmap: dict[str, list[str]], fusion: str, cfg: dict, seed: int, l1_ratio=0.5):

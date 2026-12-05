@@ -7,7 +7,7 @@ import pandas as pd
 
 from . import stats as S
 from .analysis import summarise_clf, summarise_surv
-from .modelling import BLOCK_FILES, assemble, cv_classify, cv_survival, load_blocks, make_classifier, make_survival
+from .modelling import BLOCK_FILES, FUSION_VERSION, assemble, cv_classify, cv_survival, load_blocks, make_classifier, make_survival
 from .utils import disk_cache, get_logger
 
 log = get_logger("runner")
@@ -42,6 +42,12 @@ ABLATION_NAMES = ["V_k1", "V_k5", "C_k1", "C_k5", "T_single_prompt", "G_zscore"]
 ROBUST_NAMES = ["V_erode", "V_dilate", "C_erode", "C_dilate", "T_erode", "T_dilate", "F_shift+", "F_shift-"]
 
 
+def _ver(fusion):
+    """Extra cache-key part for fusions whose code changed (keeps old keys valid for the rest)."""
+    v = FUSION_VERSION.get(fusion, 1)
+    return () if v == 1 else (f"v{v}",)
+
+
 class ClfExperiment:
     def __init__(self, cfg, blocks, y: pd.Series, n_jobs: int, repeats: int | None = None):
         self.cfg, self.blocks, self.y, self.n_jobs = cfg, blocks, y, n_jobs
@@ -59,7 +65,7 @@ class ClfExperiment:
         cfg = self.cfg
         fac = lambda s: make_classifier(colmap, learner, fusion, cfg, s)  # noqa: E731
         oof = disk_cache(f"clf_{name}_{learner}_{fusion}",
-                         (X, y, sorted(colmap.items()), learner, fusion, self.repeats, cfg["modelling"]),
+                         (X, y, sorted(colmap.items()), learner, fusion, self.repeats, cfg["modelling"]) + _ver(fusion),
                          lambda: cv_classify(fac, X, y, cfg, repeats=self.repeats, n_jobs=self.n_jobs))
         key = f"{name}|{learner}|{fusion}"
         self.oof[key] = oof
@@ -104,7 +110,7 @@ class SurvExperiment:
         fac = lambda s: make_survival(colmap, fusion, cfg, s)  # noqa: E731
         risk, Sp, grid = disk_cache(
             f"surv_{name}_{fusion}",
-            (X, self.event, self.time, sorted(colmap.items()), fusion, self.repeats, cfg["modelling"]),
+            (X, self.event, self.time, sorted(colmap.items()), fusion, self.repeats, cfg["modelling"]) + _ver(fusion),
             lambda: cv_survival(fac, X, self.event, self.time, cfg, repeats=self.repeats, n_jobs=self.n_jobs))
         self.grid = grid
         key = f"{name}|{fusion}"
