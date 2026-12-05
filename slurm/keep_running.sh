@@ -19,7 +19,9 @@ for i in $(seq 1 "$MAX"); do
   jid=$(sbatch --parsable --partition="$PARTITION" $EXTRA slurm/03_analysis.sbatch) || { echo "[$(date)] sbatch failed; retry in 2 min"; sleep 120; continue; }
   echo "[$(date)] attempt $i/$MAX: job $jid"
   while squeue -h -j "$jid" 2>/dev/null | grep -q .; do sleep 60; done
-  echo "[$(date)] job $jid left the queue: $(sacct -n -X -j "$jid" -o State%30 2>/dev/null | head -1)"
+  st=$(sacct -n -X -j "$jid" -o State%30 2>/dev/null | head -1 | xargs)
+  echo "[$(date)] job $jid left the queue: $st"
+  if [[ "$st" == FAILED* ]]; then echo "Job failed with an error (not a cancel): see logs/rg-analysis_$jid.out"; exit 1; fi
   sleep 20
 done
 echo "[$(date)] stopped after $MAX attempts; results/.analysis_done still missing - check logs/rg-analysis_*.out"
