@@ -2,7 +2,8 @@
 #SBATCH --job-name=rg-analysis
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=64G
-#SBATCH --time=16:00:00
+#SBATCH --partition=shared
+#SBATCH --time=12:00:00
 #SBATCH --output=logs/%x_%j.out
 # Resumable: each step is skipped when its final output already exists, so a cancelled or
 # timed-out job can simply be resubmitted.  FORCE=1 sbatch ... reruns everything.

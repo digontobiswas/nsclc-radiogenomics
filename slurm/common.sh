@@ -6,6 +6,15 @@ FMCIB_ENV="${FMCIB_ENV:-nsclc-fmcib}"  # separate environment for the optional F
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(dirname "$0")/..}"
 REPO="$(pwd)"
+# PARAM Shakti policy: jobs must be submitted from /scratch/$USER, not /home.
+case "$REPO" in
+  /home/*|"$HOME"|"$HOME"/*) if [ -z "${ALLOW_NON_SCRATCH:-}" ]; then
+       echo "ERROR: run from /scratch/\$USER (this cluster's rule), not $REPO."
+       echo "  mv ~/nsclc-radiogenomics /scratch/\$USER/ && cd /scratch/\$USER/nsclc-radiogenomics"
+       exit 1
+     fi ;;
+  *) ;;
+esac
 if [ -n "$MODULES" ]; then module load $MODULES; fi
 # conda.sh makes `conda activate` work in batch jobs (this HPC: /home/apps/anaconda3)
 CONDA_SH="${CONDA_SH:-}"

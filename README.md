@@ -70,10 +70,14 @@ in `.gitignore`, so no data are uploaded.
 
 ```bash
 ssh <you>@<hpc-login-node>
-cd /path/with/enough/space          # e.g. $HOME or your project/scratch space; needs ~30 GB free
+cd /scratch/$USER                   # PARAM Shakti: jobs MUST be submitted from /scratch/$USER (not /home); ~30 GB
 git clone https://github.com/<your-user>/nsclc-radiogenomics.git
 cd nsclc-radiogenomics
 ```
+
+PARAM Shakti (IIT Kharagpur) rules this pipeline follows: submit jobs from `/scratch/$USER`
+(scratch files are deleted after 30-60 days, so push results to GitHub), partition `shared`
+(max 36 cores per job; jobs ask for 16-32), nothing heavy on the login node, no job e-mails.
 
 For a private repository, use a GitHub personal access token as the password
 (GitHub -> Settings -> Developer settings -> Personal access tokens -> fine-grained, read/write
