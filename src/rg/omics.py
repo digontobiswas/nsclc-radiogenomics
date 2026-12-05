@@ -12,8 +12,16 @@ from .utils import get_logger
 log = get_logger("omics")
 
 
-def load_rnaseq(path: Path, min_expr_fraction: float = 0.2) -> pd.DataFrame:
-    """Return genes x samples, log2-scale, filtered. Sample ids normalised to R01-xxx style."""
+def load_rnaseq(path: Path, min_expr_fraction: float = 0.2, filtered: bool = True,
+                max_linear: float = 1e5) -> pd.DataFrame:
+    """Return genes x samples on log2(x+1) scale. Sample ids normalised to R01-xxx style.
+
+    GSE103584 stores normalised expression (FPKM-like, smallest value ~0.12) and leaves genes
+    that were not detected in a sample EMPTY. Empty cells therefore mean "not expressed" and are
+    set to 0, not imputed. A handful of implausible values (up to 2e9) are capped at `max_linear`
+    before the log. With filtered=True genes expressed in < min_expr_fraction of samples are
+    dropped (for ssGSEA); MCP-counter uses filtered=False so low-abundance markers are kept.
+    """
     df = pd.read_csv(path, sep="\t", index_col=0, compression="infer")
     df = df.apply(pd.to_numeric, errors="coerce")
     df.index = df.index.astype(str).str.strip()
@@ -21,17 +29,15 @@ def load_rnaseq(path: Path, min_expr_fraction: float = 0.2) -> pd.DataFrame:
     df.columns = [normalise_pid(c) for c in df.columns]
     df = df.loc[:, ~pd.Index(df.columns).duplicated()]
     n_na = int(df.isna().sum().sum())
-    if n_na:
-        log.info("RNA-seq: %d missing values; genes with >20%% missing are dropped, rest median-imputed", n_na)
-        df = df[df.isna().mean(axis=1) <= 0.2]
-        df = df.apply(lambda r: r.fillna(r.median()), axis=1)
-    vmax = np.nanmax(df.values)
-    if vmax > 50:
-        df = np.log2(df.clip(lower=0) + 1)
-        log.info("RNA-seq looked linear-scale (max %.0f); log2(x+1) applied", vmax)
-    keep = (df > 0).mean(axis=1) >= min_expr_fraction
-    df = df[keep]
-    log.info("RNA-seq: %d genes x %d samples after filtering", *df.shape)
+    n_cap = int((df > max_linear).sum().sum())
+    log.info("RNA-seq raw: %d genes x %d samples; %d empty cells set to 0 (not detected); %d values > %.0g capped",
+             df.shape[0], df.shape[1], n_na, n_cap, max_linear)
+    df = df.fillna(0.0).clip(lower=0, upper=max_linear)
+    df = np.log2(df + 1)
+    if filtered:
+        keep = (df > 0).mean(axis=1) >= min_expr_fraction
+        df = df[keep]
+    log.info("RNA-seq: %d genes x %d samples (%s)", *df.shape, "filtered" if filtered else "unfiltered")
     return df
 
 

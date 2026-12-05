@@ -36,7 +36,8 @@ def main():
     ss = ssgsea(expr, sets, alpha=cfg["omics"]["ssgsea_alpha"])
     ss.columns = ["G_" + c for c in ss.columns]
     mcp_path = raw / "genesets" / "mcpcounter_genes.txt"
-    mcp = mcp_counter(expr, mcp_path) if mcp_path.exists() else pd.DataFrame(index=expr.columns)
+    expr_all = load_rnaseq(raw / "rnaseq" / "GSE103584_R01_NSCLC_RNAseq.txt.gz", filtered=False)
+    mcp = mcp_counter(expr_all, mcp_path) if mcp_path.exists() else pd.DataFrame(index=expr.columns)
     mcp.columns = ["G_" + c for c in mcp.columns]
     G = ss.join(mcp)
     G.index.name = "pid"
