@@ -1,3 +1,9 @@
 * text=auto eol=lf
 *.png binary
 *.pdf binary
+# binary results (never convert line endings)
+results/cache/** binary
+*.pkl binary
+*.npy binary
+*.png binary
+*.pdf binary

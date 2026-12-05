@@ -11,6 +11,7 @@
 source slurm/common.sh
 set +u; conda activate "$CONDA_ENV"; set -u
 R=results
+if [ -z "${FORCE:-}" ] && [ -e $R/.analysis_done ]; then echo "Analysis already finished ($R/.analysis_done); nothing to do."; exit 0; fi
 step () {  # step <output-that-marks-done> <command...>
   local done_file="$1"; shift
   if [ -z "${FORCE:-}" ] && [ -e "$done_file" ]; then echo "[skip] $* ($done_file exists)"; return 0; fi
@@ -23,4 +24,5 @@ step $R/figures/fig5_survival.png          python scripts/07_survival.py --n-per
 step $R/figures/fig5_survival_os.png       python scripts/07_survival.py --endpoint os --n-perm 0 --skip-ablation || true
 step $R/figures/fig7_explainability.png    python scripts/08_explainability.py
 python scripts/09_report.py
+touch $R/.analysis_done
 echo "ANALYSIS FINISHED $(date)"
