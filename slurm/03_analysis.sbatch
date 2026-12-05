@@ -4,12 +4,21 @@
 #SBATCH --mem=64G
 #SBATCH --time=16:00:00
 #SBATCH --output=logs/%x_%j.out
+# Resumable: each step is skipped when its final output already exists, so a cancelled or
+# timed-out job can simply be resubmitted.  FORCE=1 sbatch ... reruns everything.
 source slurm/common.sh
 set +u; conda activate "$CONDA_ENV"; set -u
-python scripts/04_omics_clinical.py
-python scripts/05_concepts_radiogenomics.py
-python scripts/06_egfr.py --n-perm ${NPERM:-200}
-python scripts/07_survival.py --n-perm ${NPERM:-200}
-python scripts/07_survival.py --endpoint os --n-perm 0 --skip-ablation || true
-python scripts/08_explainability.py
+R=results
+step () {  # step <output-that-marks-done> <command...>
+  local done_file="$1"; shift
+  if [ -z "${FORCE:-}" ] && [ -e "$done_file" ]; then echo "[skip] $* ($done_file exists)"; return 0; fi
+  echo "[run ] $*  ($(date +%H:%M:%S))"; "$@"
+}
+step $R/features/G_pathways.csv            python scripts/04_omics_clinical.py
+step $R/aim1/aim1_summary.json             python scripts/05_concepts_radiogenomics.py
+step $R/figures/fig4_egfr.png              python scripts/06_egfr.py --n-perm ${NPERM:-200}
+step $R/figures/fig5_survival.png          python scripts/07_survival.py --n-perm ${NPERM:-200}
+step $R/figures/fig5_survival_os.png       python scripts/07_survival.py --endpoint os --n-perm 0 --skip-ablation || true
+step $R/figures/fig7_explainability.png    python scripts/08_explainability.py
 python scripts/09_report.py
+echo "ANALYSIS FINISHED $(date)"
