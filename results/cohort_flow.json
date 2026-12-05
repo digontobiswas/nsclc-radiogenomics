@@ -1,0 +1,8 @@
+{
+  "clinical":211,
+  "ct_mask":144,
+  "ct_mask_rna":117,
+  "ct_mask_egfr":117,
+  "ct_mask_rfs":144,
+  "ct_mask_rna_rfs":117
+}

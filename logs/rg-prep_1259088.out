@@ -1,0 +1,61 @@
+==========================================
+SLURM_CLUSTER_NAME = param-shakti
+SLURM_JOB_ACCOUNT = biswabandhurj
+SLURM_JOB_ID = 1259088
+SLURM_JOB_NAME = rg-prep
+SLURM_JOB_NODELIST = cn021
+SLURM_JOB_USER = biswabandhurj
+SLURM_JOB_UID = 8519
+SLURM_JOB_PARTITION = shared
+SLURM_TASK_PID = 73323
+SLURM_SUBMIT_DIR = /home/biswabandhurj/nsclc-radiogenomics
+SLURM_CPUS_ON_NODE = 16
+SLURM_NTASKS = 
+SLURM_TASK_PID = 73323
+==========================================
+[Sat Dec  5 11:19:13 IST 2026] host=cn021 cpus=16 repo=/home/biswabandhurj/nsclc-radiogenomics
+11:19:18 [INFO] preprocess: 144/144 pairs already converted; skipping them
+11:19:18 [INFO] preprocess: Converting 0 CT/SEG pairs with 16 workers
+[Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
+11:19:18 [INFO] preprocess: Imaging OK: 144, failed: 0
+11:19:18 [INFO] clinical: Clinical CSV clinical.csv: 211 rows, 40 columns
+11:19:18 [INFO] clinical:   age at histological diagnosis <- age at histological diagnosis
+11:19:18 [INFO] clinical:   gender                 <- gender
+11:19:18 [INFO] clinical:   smoking status         <- smoking status
+11:19:18 [INFO] clinical:   pack years             <- pack years
+11:19:18 [INFO] clinical:   histology              <- histology
+11:19:18 [INFO] clinical:   pathological t stage   <- pathological t stage
+11:19:18 [INFO] clinical:   pathological n stage   <- pathological n stage
+11:19:18 [INFO] clinical:   pathological m stage   <- pathological m stage
+11:19:18 [INFO] clinical:   histopathological grade <- histopathological grade
+11:19:18 [INFO] clinical:   lymphovascular invasion <- lymphovascular invasion
+11:19:18 [INFO] clinical:   pleural invasion       <- pleural invasion elastic visceral or parietal
+11:19:18 [INFO] clinical:   egfr mutation status   <- egfr mutation status
+11:19:18 [INFO] clinical:   kras mutation status   <- kras mutation status
+11:19:18 [INFO] clinical:   alk translocation status <- alk translocation status
+11:19:18 [INFO] clinical:   adjuvant treatment     <- adjuvant treatment
+11:19:18 [INFO] clinical:   %gg                    <- gg
+11:19:18 [INFO] clinical:   ct date                <- ct date
+11:19:18 [INFO] clinical:   recurrence             <- recurrence
+11:19:18 [INFO] clinical:   date of recurrence     <- date of recurrence
+11:19:18 [INFO] clinical:   date of last known alive <- date of last known alive
+11:19:18 [INFO] clinical:   survival status        <- survival status
+11:19:18 [INFO] clinical:   date of death          <- date of death
+11:19:18 [INFO] clinical: Clinical: 211 patients, EGFR known 172 (mut 43), RFS usable 210 (events 87)
+11:19:18 [INFO] preprocess: Cohort flow: {'clinical': 211, 'ct_mask': 144, 'ct_mask_rna': 117, 'ct_mask_egfr': 117, 'ct_mask_rfs': 144, 'ct_mask_rna_rfs': 117}
+11:19:20 [INFO] omics: RNA-seq: 1192713 missing values; genes with >20% missing are dropped, rest median-imputed
+11:19:22 [INFO] omics: RNA-seq looked linear-scale (max 2240000011); log2(x+1) applied
+11:19:22 [INFO] omics: RNA-seq: 10762 genes x 130 samples after filtering
+11:19:22 [INFO] omics: ssGSEA: 50/50 gene sets with >= 10 genes present
+11:19:23 [INFO] omics: MCP-counter B lineage                    1/9 markers present
+11:19:23 [INFO] omics: MCP-counter CD8 T cells                  0/1 markers present
+11:19:23 [INFO] omics: MCP-counter Cytotoxic lymphocytes        1/7 markers present
+11:19:23 [INFO] omics: MCP-counter Endothelial cells            21/33 markers present
+11:19:23 [INFO] omics: MCP-counter Fibroblasts                  6/8 markers present
+11:19:23 [INFO] omics: MCP-counter Monocytic lineage            7/7 markers present
+11:19:23 [INFO] omics: MCP-counter Myeloid dendritic cells      1/6 markers present
+11:19:23 [INFO] omics: MCP-counter NK cells                     0/9 markers present
+11:19:23 [INFO] omics: MCP-counter Neutrophils                  7/15 markers present
+11:19:23 [INFO] omics: MCP-counter T cells                      2/16 markers present
+11:19:23 [INFO] omics: G: (130, 58)
+11:19:23 [INFO] omics: Semantic reference columns: ['gg_ordinal', 'gg_any', 'pleural_invasion', 'tumour_volume_ml']

@@ -1,0 +1,86 @@
+==========================================
+SLURM_CLUSTER_NAME = param-shakti
+SLURM_JOB_ACCOUNT = biswabandhurj
+SLURM_JOB_ID = 1259089
+SLURM_JOB_NAME = rg-feat
+SLURM_JOB_NODELIST = cn046
+SLURM_JOB_USER = biswabandhurj
+SLURM_JOB_UID = 8519
+SLURM_JOB_PARTITION = shared
+SLURM_TASK_PID = 32304
+SLURM_SUBMIT_DIR = /home/biswabandhurj/nsclc-radiogenomics
+SLURM_CPUS_ON_NODE = 32
+SLURM_NTASKS = 
+SLURM_TASK_PID = 32304
+==========================================
+[Sat Dec  5 11:19:27 IST 2026] host=cn046 cpus=32 repo=/home/biswabandhurj/nsclc-radiogenomics
+11:19:30 [INFO] radiomics: PyRadiomics on 144 tumours, 32 workers, stability=True
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+[Parallel(n_jobs=32)]: Done   8 tasks      | elapsed:   10.6s
+[Parallel(n_jobs=32)]: Done 110 out of 144 | elapsed:   32.1s remaining:    9.9s
+[Parallel(n_jobs=32)]: Done 139 out of 144 | elapsed:   43.6s remaining:    1.6s
+[Parallel(n_jobs=32)]: Done 144 out of 144 | elapsed:  1.3min finished
+11:20:51 [INFO] radiomics: Radiomics matrix (144, 1130)
+11:20:51 [INFO] radiomics: ICC >= 0.75 for 43/107 original features
+11:21:06 [INFO] deep: torch threads: 32
+11:21:06 [INFO] deep: 144 tumours
+11:21:43 [INFO] deep: biomedclip: 10/144 tumours (1.5 s/tumour)
+INFO:deep:biomedclip: 10/144 tumours (1.5 s/tumour)
+11:21:49 [INFO] deep: biomedclip: 20/144 tumours (1.1 s/tumour)
+INFO:deep:biomedclip: 20/144 tumours (1.1 s/tumour)
+11:21:57 [INFO] deep: biomedclip: 30/144 tumours (1.0 s/tumour)
+INFO:deep:biomedclip: 30/144 tumours (1.0 s/tumour)
+11:22:06 [INFO] deep: biomedclip: 40/144 tumours (1.0 s/tumour)
+INFO:deep:biomedclip: 40/144 tumours (1.0 s/tumour)
+11:22:12 [INFO] deep: biomedclip: 50/144 tumours (0.9 s/tumour)
+INFO:deep:biomedclip: 50/144 tumours (0.9 s/tumour)
+11:22:20 [INFO] deep: biomedclip: 60/144 tumours (0.9 s/tumour)
+INFO:deep:biomedclip: 60/144 tumours (0.9 s/tumour)
+11:22:27 [INFO] deep: biomedclip: 70/144 tumours (0.8 s/tumour)
+INFO:deep:biomedclip: 70/144 tumours (0.8 s/tumour)
+11:22:34 [INFO] deep: biomedclip: 80/144 tumours (0.8 s/tumour)
+INFO:deep:biomedclip: 80/144 tumours (0.8 s/tumour)
+11:22:42 [INFO] deep: biomedclip: 90/144 tumours (0.8 s/tumour)
+INFO:deep:biomedclip: 90/144 tumours (0.8 s/tumour)
+11:22:48 [INFO] deep: biomedclip: 100/144 tumours (0.8 s/tumour)
+INFO:deep:biomedclip: 100/144 tumours (0.8 s/tumour)
+11:22:56 [INFO] deep: biomedclip: 110/144 tumours (0.8 s/tumour)
+INFO:deep:biomedclip: 110/144 tumours (0.8 s/tumour)
+11:23:05 [INFO] deep: biomedclip: 120/144 tumours (0.8 s/tumour)
+INFO:deep:biomedclip: 120/144 tumours (0.8 s/tumour)
+11:23:12 [INFO] deep: biomedclip: 130/144 tumours (0.8 s/tumour)
+INFO:deep:biomedclip: 130/144 tumours (0.8 s/tumour)
+11:23:19 [INFO] deep: biomedclip: 140/144 tumours (0.8 s/tumour)
+INFO:deep:biomedclip: 140/144 tumours (0.8 s/tumour)
+11:23:22 [INFO] deep: biomedclip done in 1.9 min
+INFO:deep:biomedclip done in 1.9 min
+11:23:28 [INFO] deep: resnet50: 10/144 tumours (0.5 s/tumour)
+INFO:deep:resnet50: 10/144 tumours (0.5 s/tumour)
+11:23:33 [INFO] deep: resnet50: 20/144 tumours (0.5 s/tumour)
+INFO:deep:resnet50: 20/144 tumours (0.5 s/tumour)
+11:23:41 [INFO] deep: resnet50: 30/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 30/144 tumours (0.6 s/tumour)
+11:23:47 [INFO] deep: resnet50: 40/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 40/144 tumours (0.6 s/tumour)
+11:23:51 [INFO] deep: resnet50: 50/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 50/144 tumours (0.6 s/tumour)
+11:23:57 [INFO] deep: resnet50: 60/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 60/144 tumours (0.6 s/tumour)
+11:24:03 [INFO] deep: resnet50: 70/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 70/144 tumours (0.6 s/tumour)
+11:24:10 [INFO] deep: resnet50: 80/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 80/144 tumours (0.6 s/tumour)
+11:24:20 [INFO] deep: resnet50: 90/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 90/144 tumours (0.6 s/tumour)
+11:24:25 [INFO] deep: resnet50: 100/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 100/144 tumours (0.6 s/tumour)
+11:24:31 [INFO] deep: resnet50: 110/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 110/144 tumours (0.6 s/tumour)
+11:24:37 [INFO] deep: resnet50: 120/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 120/144 tumours (0.6 s/tumour)
+11:24:44 [INFO] deep: resnet50: 130/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 130/144 tumours (0.6 s/tumour)
+11:24:49 [INFO] deep: resnet50: 140/144 tumours (0.6 s/tumour)
+INFO:deep:resnet50: 140/144 tumours (0.6 s/tumour)
+11:24:53 [INFO] deep: resnet50 done in 1.5 min
+INFO:deep:resnet50 done in 1.5 min

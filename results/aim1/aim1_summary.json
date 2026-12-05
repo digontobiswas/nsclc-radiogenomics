@@ -1,0 +1,133 @@
+{
+  "n_radiogenomic": 117,
+  "concept_x_pathway_pairs": 780,
+  "concept_x_pathway_sig_q<0.1": 12,
+  "perm_null_mean_sig": 0.468,
+  "perm_p_global": 0.01098901098901099,
+  "top_pairs": [
+    {
+      "imaging": "R_glrlm_LongRunHighGrayLevelEmphasis",
+      "pathway": "G_MCP_NEUTROPHILS",
+      "rho": -0.3722444514379055,
+      "p": 3.584644617158086e-05,
+      "q": 0.014354322153414801,
+      "block": "R"
+    },
+    {
+      "imaging": "T_pleural_contact",
+      "pathway": "G_HEME_METABOLISM",
+      "rho": -0.3715625889793043,
+      "p": 3.7141629500440865e-05,
+      "q": 0.028970471010343876,
+      "block": "T"
+    },
+    {
+      "imaging": "R_glrlm_LongRunHighGrayLevelEmphasis",
+      "pathway": "G_BILE_ACID_METABOLISM",
+      "rho": -0.36064529664763445,
+      "p": 6.486531032405917e-05,
+      "q": 0.014354322153414801,
+      "block": "R"
+    },
+    {
+      "imaging": "R_glrlm_LongRunHighGrayLevelEmphasis",
+      "pathway": "G_MCP_MYELOID_DENDRITIC_CELLS",
+      "rho": -0.35252729796570487,
+      "p": 9.693641980613718e-05,
+      "q": 0.014354322153414801,
+      "block": "R"
+    },
+    {
+      "imaging": "R_firstorder_90Percentile",
+      "pathway": "G_G2M_CHECKPOINT",
+      "rho": 0.35062716360203205,
+      "p": 0.00010632831224751704,
+      "q": 0.014354322153414801,
+      "block": "R"
+    },
+    {
+      "imaging": "T_air_bronchogram",
+      "pathway": "G_TNFA_SIGNALING_VIA_NFKB",
+      "rho": 0.3490910998216667,
+      "p": 0.000114532828423971,
+      "q": 0.03718563848967197,
+      "block": "T"
+    },
+    {
+      "imaging": "T_pleural_contact",
+      "pathway": "G_MITOTIC_SPINDLE",
+      "rho": 0.34445293650436837,
+      "p": 0.00014302168649873835,
+      "q": 0.03718563848967197,
+      "block": "T"
+    },
+    {
+      "imaging": "R_firstorder_90Percentile",
+      "pathway": "G_ANDROGEN_RESPONSE",
+      "rho": -0.343928426920829,
+      "p": 0.0001466281403466795,
+      "q": 0.01494186591612403,
+      "block": "R"
+    },
+    {
+      "imaging": "R_glrlm_LongRunHighGrayLevelEmphasis",
+      "pathway": "G_G2M_CHECKPOINT",
+      "rho": 0.34129838600908147,
+      "p": 0.0001660207324013781,
+      "q": 0.01494186591612403,
+      "block": "R"
+    },
+    {
+      "imaging": "T_pleural_contact",
+      "pathway": "G_MCP_MYELOID_DENDRITIC_CELLS",
+      "rho": -0.33617380781617195,
+      "p": 0.00021081863781360536,
+      "q": 0.041109634373653045,
+      "block": "T"
+    },
+    {
+      "imaging": "R_glszm_LargeAreaHighGrayLevelEmphasis",
+      "pathway": "G_MCP_MYELOID_DENDRITIC_CELLS",
+      "rho": -0.3337760452283825,
+      "p": 0.00023541678177623526,
+      "q": 0.01816072316559529,
+      "block": "R"
+    },
+    {
+      "imaging": "T_pleural_contact",
+      "pathway": "G_COAGULATION",
+      "rho": -0.3291297636709676,
+      "p": 0.00029080871085573125,
+      "q": 0.04207779148405283,
+      "block": "T"
+    },
+    {
+      "imaging": "R_glszm_HighGrayLevelZoneEmphasis",
+      "pathway": "G_MCP_NEUTROPHILS",
+      "rho": -0.3282905483373046,
+      "p": 0.00030201513613454357,
+      "q": 0.020122299570623524,
+      "block": "R"
+    },
+    {
+      "imaging": "T_pleural_contact",
+      "pathway": "G_INTERFERON_ALPHA_RESPONSE",
+      "rho": -0.32674699156288867,
+      "p": 0.0003236753191080987,
+      "q": 0.04207779148405283,
+      "block": "T"
+    },
+    {
+      "imaging": "R_glszm_HighGrayLevelZoneEmphasis",
+      "pathway": "G_G2M_CHECKPOINT",
+      "rho": 0.32595273419352905,
+      "p": 0.00033537165951039204,
+      "q": 0.020122299570623524,
+      "block": "R"
+    }
+  ],
+  "radiomics_features_in_map": 9,
+  "radiomics_x_pathway_sig_q<0.1": 32,
+  "radiomics_perm_null_mean_sig": 0.407,
+  "radiomics_perm_p_global": 0.000999000999000999
+}

@@ -1,0 +1,33 @@
+==========================================
+SLURM_CLUSTER_NAME = param-shakti
+SLURM_JOB_ACCOUNT = biswabandhurj
+SLURM_JOB_ID = 1258419
+SLURM_JOB_NAME = rg-prep
+SLURM_JOB_NODELIST = cn021
+SLURM_JOB_USER = biswabandhurj
+SLURM_JOB_UID = 8519
+SLURM_JOB_PARTITION = shared
+SLURM_TASK_PID = 385345
+SLURM_SUBMIT_DIR = /home/biswabandhurj/nsclc-radiogenomics
+SLURM_CPUS_ON_NODE = 16
+SLURM_NTASKS = 
+SLURM_TASK_PID = 385345
+==========================================
+[Fri Dec  4 23:08:22 IST 2026] host=cn021 cpus=16 repo=/home/biswabandhurj/nsclc-radiogenomics
+23:08:39 [INFO] preprocess: Converting 144 CT/SEG pairs with 16 workers
+[Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
+WARNING: In /tmp/SimpleITK-build/ITK-prefix/include/ITK-5.4/itkImageSeriesReader.hxx, line 478
+ImageSeriesReader (0x55a7027499a0): Non uniform sampling or missing slices detected,  maximum nonuniformity:59.8026
+
+[Parallel(n_jobs=16)]: Done  40 tasks      | elapsed:   20.9s
+[Parallel(n_jobs=16)]: Done 142 out of 144 | elapsed:   56.8s remaining:    0.8s
+[Parallel(n_jobs=16)]: Done 144 out of 144 | elapsed:  1.0min finished
+23:09:39 [INFO] preprocess: Imaging OK: 144, failed: 0
+Traceback (most recent call last):
+  File "/home/biswabandhurj/nsclc-radiogenomics/scripts/01_preprocess.py", line 135, in <module>
+    main()
+  File "/home/biswabandhurj/nsclc-radiogenomics/scripts/01_preprocess.py", line 100, in main
+    clin = load_clinical(raw / "clinical")
+  File "/home/biswabandhurj/nsclc-radiogenomics/src/rg/clinical.py", line 82, in load_clinical
+    raise FileNotFoundError(f"No clinical CSV in {clin_dir}")
+FileNotFoundError: No clinical CSV in /home/biswabandhurj/nsclc-radiogenomics/data/raw/clinical

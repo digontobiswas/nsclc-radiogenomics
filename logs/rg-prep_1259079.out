@@ -1,0 +1,39 @@
+==========================================
+SLURM_CLUSTER_NAME = param-shakti
+SLURM_JOB_ACCOUNT = biswabandhurj
+SLURM_JOB_ID = 1259079
+SLURM_JOB_NAME = rg-prep
+SLURM_JOB_NODELIST = cn021
+SLURM_JOB_USER = biswabandhurj
+SLURM_JOB_UID = 8519
+SLURM_JOB_PARTITION = shared
+SLURM_TASK_PID = 73265
+SLURM_SUBMIT_DIR = /home/biswabandhurj/nsclc-radiogenomics
+SLURM_CPUS_ON_NODE = 16
+SLURM_NTASKS = 
+SLURM_TASK_PID = 73265
+==========================================
+[Sat Dec  5 11:16:28 IST 2026] host=cn021 cpus=16 repo=/home/biswabandhurj/nsclc-radiogenomics
+11:16:44 [INFO] preprocess: 144/144 pairs already converted; skipping them
+11:16:44 [INFO] preprocess: Converting 0 CT/SEG pairs with 16 workers
+[Parallel(n_jobs=16)]: Using backend LokyBackend with 16 concurrent workers.
+11:16:44 [INFO] preprocess: Imaging OK: 144, failed: 0
+Traceback (most recent call last):
+  File "/home/biswabandhurj/nsclc-radiogenomics/scripts/01_preprocess.py", line 144, in <module>
+    main()
+  File "/home/biswabandhurj/nsclc-radiogenomics/scripts/01_preprocess.py", line 109, in main
+    clin = load_clinical(raw / "clinical")
+  File "/home/biswabandhurj/nsclc-radiogenomics/src/rg/clinical.py", line 83, in load_clinical
+    raw = pd.read_csv(files[0], dtype=str)
+  File "/home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+  File "/home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+  File "/home/biswabandhurj/.conda/envs/nsclc-rg/lib/python3.10/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+  File "parsers.pyx", line 581, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
