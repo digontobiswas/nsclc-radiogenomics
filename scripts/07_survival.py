@@ -22,7 +22,7 @@ from rg import stats as S  # noqa: E402
 from rg.analysis import FEATURE_SETS, SET_LABELS, available_sets, cohort_index, load_all, write_json  # noqa: E402
 from rg.modelling import assemble, cv_survival, make_survival, permutation_null_surv  # noqa: E402
 from rg.runner import ABLATION_NAMES, ROBUST_NAMES, SurvExperiment, variant_blocks, with_variant  # noqa: E402
-from rg.utils import get_logger, load_config, n_cpus, seed_everything  # noqa: E402
+from rg.utils import disk_cache, get_logger, load_config, n_cpus, seed_everything  # noqa: E402
 
 log = get_logger("rfs")
 FEATURE_SETS.setdefault("K+G", ["K", "G"])
@@ -79,8 +79,10 @@ def main():
             continue
         X, colmap = assemble(blocks, sets[name], idx)
         fac = lambda s, cm=colmap: make_survival(cm, "early", cfg, s)  # noqa: E731
-        null = permutation_null_surv(fac, X, ev.values, tm.values, cfg, B=args.n_perm, n_jobs=jobs,
-                                     seed=cfg["modelling"]["seed"])
+        null = disk_cache(f"permsurv_{ep}_{name}", (X, ev.values, tm.values, sorted(colmap.items()), args.n_perm,
+                                                    cfg["modelling"]),
+                          lambda: permutation_null_surv(fac, X, ev.values, tm.values, cfg, B=args.n_perm, n_jobs=jobs,
+                                                        seed=cfg["modelling"]["seed"]))
         obs = S.harrell_c(ev.values, tm.values, exp.mean_risk(f"{name}|early"))
         perm[name] = {"observed_c": obs, "null_mean": float(np.nanmean(null)), "null_95pct": float(np.nanpercentile(null, 95)),
                       "p_perm": float((1 + (null >= obs).sum()) / (1 + len(null))), "B": len(null)}

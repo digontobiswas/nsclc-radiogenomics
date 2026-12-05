@@ -8,7 +8,7 @@ import pandas as pd
 from . import stats as S
 from .analysis import summarise_clf, summarise_surv
 from .modelling import BLOCK_FILES, assemble, cv_classify, cv_survival, load_blocks, make_classifier, make_survival
-from .utils import get_logger
+from .utils import disk_cache, get_logger
 
 log = get_logger("runner")
 
@@ -58,7 +58,9 @@ class ClfExperiment:
         y = self.y.values.astype(int)
         cfg = self.cfg
         fac = lambda s: make_classifier(colmap, learner, fusion, cfg, s)  # noqa: E731
-        oof = cv_classify(fac, X, y, cfg, repeats=self.repeats, n_jobs=self.n_jobs)
+        oof = disk_cache(f"clf_{name}_{learner}_{fusion}",
+                         (X, y, sorted(colmap.items()), learner, fusion, self.repeats, cfg["modelling"]),
+                         lambda: cv_classify(fac, X, y, cfg, repeats=self.repeats, n_jobs=self.n_jobs))
         key = f"{name}|{learner}|{fusion}"
         self.oof[key] = oof
         summ = summarise_clf(y, oof, n_boot=cfg["modelling"]["n_bootstrap"])
@@ -100,7 +102,10 @@ class SurvExperiment:
             return None
         cfg = self.cfg
         fac = lambda s: make_survival(colmap, fusion, cfg, s)  # noqa: E731
-        risk, Sp, grid = cv_survival(fac, X, self.event, self.time, cfg, repeats=self.repeats, n_jobs=self.n_jobs)
+        risk, Sp, grid = disk_cache(
+            f"surv_{name}_{fusion}",
+            (X, self.event, self.time, sorted(colmap.items()), fusion, self.repeats, cfg["modelling"]),
+            lambda: cv_survival(fac, X, self.event, self.time, cfg, repeats=self.repeats, n_jobs=self.n_jobs))
         self.grid = grid
         key = f"{name}|{fusion}"
         self.risk[key], self.surv[key] = risk, Sp

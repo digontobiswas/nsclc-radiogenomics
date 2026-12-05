@@ -6,6 +6,8 @@
 #SBATCH --output=logs/%x_%j.out
 # Resumable: each step is skipped when its final output already exists, so a cancelled or
 # timed-out job can simply be resubmitted.  FORCE=1 sbatch ... reruns everything.
+# Inside a step every finished model / permutation null is cached in results/cache, so a
+# resubmitted job continues from the last finished model instead of starting the step again.
 source slurm/common.sh
 set +u; conda activate "$CONDA_ENV"; set -u
 R=results

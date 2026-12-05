@@ -22,7 +22,7 @@ from rg import stats as S  # noqa: E402
 from rg.analysis import SET_LABELS, available_sets, cohort_index, load_all, write_json  # noqa: E402
 from rg.modelling import assemble, cv_classify, make_classifier, permutation_null_clf  # noqa: E402
 from rg.runner import ABLATION_NAMES, ROBUST_NAMES, ClfExperiment, loso_feasible, variant_blocks, with_variant  # noqa: E402
-from rg.utils import get_logger, load_config, n_cpus, seed_everything  # noqa: E402
+from rg.utils import disk_cache, get_logger, load_config, n_cpus, seed_everything  # noqa: E402
 
 log = get_logger("egfr")
 def _lab(k):
@@ -85,7 +85,9 @@ def main():
             continue
         X, colmap = assemble(blocks, sets[name], idx)
         fac = lambda s, cm=colmap: make_classifier(cm, "lr", "early", cfg, s)  # noqa: E731
-        null = permutation_null_clf(fac, X, y.values, cfg, B=args.n_perm, n_jobs=jobs, seed=cfg["modelling"]["seed"])
+        null = disk_cache(f"permclf_{name}", (X, y.values, sorted(colmap.items()), args.n_perm, cfg["modelling"]),
+                          lambda: permutation_null_clf(fac, X, y.values, cfg, B=args.n_perm, n_jobs=jobs,
+                                                       seed=cfg["modelling"]["seed"]))
         obs = S.safe_auc(y.values, exp.mean_oof(f"{name}|lr|early"))
         perm[name] = {"observed_auc": obs, "null_mean": float(np.nanmean(null)), "null_95pct": float(np.nanpercentile(null, 95)),
                       "p_perm": float((1 + (null >= obs).sum()) / (1 + len(null))), "B": len(null)}

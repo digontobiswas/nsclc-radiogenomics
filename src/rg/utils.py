@@ -85,3 +85,30 @@ def read_table(path: Path, index_col: str | int = 0):
     df = pd.read_csv(path, index_col=index_col)
     df.index = df.index.astype(str)
     return df
+
+
+def disk_cache(tag: str, key_parts, fn):
+    """Return fn(), cached on disk under results/cache/<tag>_<hash>.pkl.
+
+    Lets a cancelled analysis job resume model by model: every finished CV run or permutation
+    null is stored as soon as it is done, and a rerun with identical inputs loads it instead of
+    refitting. Delete results/cache (or set RG_NO_CACHE=1) to recompute everything.
+    """
+    import joblib
+
+    if os.environ.get("RG_NO_CACHE"):
+        return fn()
+    root = Path(os.environ.get("RG_CACHE_DIR", "results/cache"))
+    root.mkdir(parents=True, exist_ok=True)
+    safe = "".join(c if c.isalnum() or c in "-_+" else "_" for c in tag)[:80]
+    path = root / f"{safe}_{joblib.hash(key_parts)}.pkl"
+    if path.exists():
+        try:
+            return joblib.load(path)
+        except Exception:  # truncated file from a killed job
+            path.unlink(missing_ok=True)
+    val = fn()
+    tmp = path.with_suffix(".tmp")
+    joblib.dump(val, tmp)
+    os.replace(tmp, path)
+    return val
