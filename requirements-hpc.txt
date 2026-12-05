@@ -34,3 +34,4 @@ regex
 versioneer
 setuptools<70
 wheel
+idc-index

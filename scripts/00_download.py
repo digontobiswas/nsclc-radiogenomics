@@ -98,6 +98,25 @@ def discover_links() -> dict[str, list[str]]:
     return {"clinical": clinical, "aim": aim}
 
 
+def clinical_from_idc(dest: Path) -> bool:
+    """NCI Imaging Data Commons mirrors the TCIA clinical table (idc-index package)."""
+    try:
+        from idc_index import IDCClient
+
+        c = IDCClient()
+        c.fetch_index("clinical_index")
+        df = c.get_clinical_table("nsclc_radiogenomics_clinical")
+        df = df.drop(columns=[x for x in ("dicom_patient_id", "source_batch") if x in df.columns])
+        df.columns = [x.replace("_", " ") for x in df.columns]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(dest, index=False)
+        log.info("Clinical CSV from IDC (nsclc_radiogenomics_clinical): %d rows", len(df))
+        return True
+    except Exception as e:
+        log.warning("IDC clinical table failed: %s", e)
+        return False
+
+
 def valid_clinical(path: Path) -> bool:
     try:
         df = pd.read_csv(path, nrows=5)
@@ -254,8 +273,11 @@ def main():
             log.error("RNA-seq download failed")
         clin_dir = raw / "clinical"
         clin_dir.mkdir(parents=True, exist_ok=True)
-        found = discover_links()
+        found = {"clinical": [], "aim": []}
+        if not list(clin_dir.glob("*.csv")) and clinical_from_idc(clin_dir / "clinical.csv"):
+            pass
         if not list(clin_dir.glob("*.csv")):
+            found = discover_links()
             dest = clin_dir / "clinical.csv"
             ok = False
             for url in found["clinical"] + cfg["data"]["clinical_urls"]:
