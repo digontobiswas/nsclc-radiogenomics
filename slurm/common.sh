@@ -9,8 +9,8 @@ REPO="$(pwd)"
 # PARAM Shakti policy: jobs must be submitted from /scratch/$USER, not /home.
 case "$REPO" in
   /home/*|"$HOME"|"$HOME"/*) if [ -z "${ALLOW_NON_SCRATCH:-}" ]; then
-       echo "ERROR: run from /scratch/\$USER (this cluster's rule), not $REPO."
-       echo "  mv ~/nsclc-radiogenomics /scratch/\$USER/ && cd /scratch/\$USER/nsclc-radiogenomics"
+       echo "ERROR: run from your scratch folder \$SCRATCH (this cluster's rule), not $REPO."
+       echo "  mv ~/nsclc-radiogenomics \$SCRATCH/   then   cd \$SCRATCH/nsclc-radiogenomics"
        exit 1
      fi ;;
   *) ;;
