@@ -23,6 +23,7 @@ step $R/figures/fig4_egfr.png              python scripts/06_egfr.py --n-perm ${
 step $R/figures/fig5_survival.png          python scripts/07_survival.py --n-perm ${NPERM:-200}
 step $R/figures/fig5_survival_os.png       python scripts/07_survival.py --endpoint os --n-perm 0 --skip-ablation || true
 step $R/figures/fig7_explainability.png    python scripts/08_explainability.py
+step $R/figures/fig7b_concept_saliency.png python scripts/10_imaging_figures.py
 python scripts/09_report.py
 touch $R/.analysis_done
 echo "ANALYSIS FINISHED $(date)"
