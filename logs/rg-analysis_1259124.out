@@ -1,0 +1,68 @@
+==========================================
+SLURM_CLUSTER_NAME = param-shakti
+SLURM_JOB_ACCOUNT = biswabandhurj
+SLURM_JOB_ID = 1259124
+SLURM_JOB_NAME = rg-analysis
+SLURM_JOB_NODELIST = cn046
+SLURM_JOB_USER = biswabandhurj
+SLURM_JOB_UID = 8519
+SLURM_JOB_PARTITION = shared
+SLURM_TASK_PID = 97770
+SLURM_SUBMIT_DIR = /home/biswabandhurj/nsclc-radiogenomics
+SLURM_CPUS_ON_NODE = 32
+SLURM_NTASKS = 
+SLURM_TASK_PID = 97770
+==========================================
+[Sat Dec  5 11:41:42 IST 2026] host=cn046 cpus=32 repo=/home/biswabandhurj/nsclc-radiogenomics
+11:41:53 [INFO] omics: RNA-seq raw: 22126 genes x 130 samples; 1192713 empty cells set to 0 (not detected); 934 values > 1e+05 capped
+11:41:53 [INFO] omics: RNA-seq: 15311 genes x 130 samples (filtered)
+11:41:53 [INFO] omics: ssGSEA: 50/50 gene sets with >= 10 genes present
+11:41:55 [INFO] omics: RNA-seq raw: 22126 genes x 130 samples; 1192713 empty cells set to 0 (not detected); 934 values > 1e+05 capped
+11:41:55 [INFO] omics: RNA-seq: 22126 genes x 130 samples (unfiltered)
+11:41:55 [INFO] omics: MCP-counter B lineage                    8/9 markers present
+11:41:55 [INFO] omics: MCP-counter CD8 T cells                  1/1 markers present
+11:41:55 [INFO] omics: MCP-counter Cytotoxic lymphocytes        7/7 markers present
+11:41:55 [INFO] omics: MCP-counter Endothelial cells            30/33 markers present
+11:41:55 [INFO] omics: MCP-counter Fibroblasts                  8/8 markers present
+11:41:55 [INFO] omics: MCP-counter Monocytic lineage            7/7 markers present
+11:41:55 [INFO] omics: MCP-counter Myeloid dendritic cells      5/6 markers present
+11:41:55 [INFO] omics: MCP-counter NK cells                     9/9 markers present
+11:41:55 [INFO] omics: MCP-counter Neutrophils                  15/15 markers present
+11:41:55 [INFO] omics: MCP-counter T cells                      14/16 markers present
+11:41:56 [INFO] omics: G: (130, 60)
+11:41:56 [INFO] omics: Semantic reference columns: ['gg_ordinal', 'gg_any', 'pleural_invasion', 'tumour_volume_ml']
+11:42:12 [INFO] analysis: Blocks available: {'R': (144, 373), 'F': (144, 4096), 'V': (144, 512), 'T': (144, 13), 'C': (144, 2048), 'G': (130, 60), 'K': (211, 4)}
+11:42:26 [INFO] aim1: Table 2:
+           concept         reference     kind    n  n_pos  auc_zero_shot    auc_lo    auc_hi  p_vs_0.5  auc_single_prompt  p_ensemble_vs_single  auc_probe_V  auc_probe_V_lo  auc_probe_V_hi  auc_probe_C  auc_probe_C_lo  auc_probe_C_hi  auc_probe_R  auc_probe_R_lo  auc_probe_R_hi  auc_probe_F  auc_probe_F_lo  auc_probe_F_hi  spearman_rho             p     p_primary         q_fdr
+0     ground_glass            gg_any   binary  144   53.0       0.670122  0.581836  0.758408  0.000682           0.705370               0.06145     0.856936        0.789876        0.923995     0.766121        0.684941        0.847301     0.802820        0.726556        0.879083     0.646071        0.552958        0.739184           NaN           NaN  6.819463e-04  9.092617e-04
+1     ground_glass        gg_ordinal  ordinal  144    NaN            NaN       NaN       NaN       NaN                NaN                   NaN          NaN             NaN             NaN          NaN             NaN             NaN          NaN             NaN             NaN          NaN             NaN             NaN      0.301041  2.459546e-04  2.459546e-04  4.919092e-04
+2       large_mass  tumour_volume_ml  ordinal  144    NaN            NaN       NaN       NaN       NaN                NaN                   NaN          NaN             NaN             NaN          NaN             NaN             NaN          NaN             NaN             NaN          NaN             NaN             NaN      0.717407  4.730815e-24  4.730815e-24  1.892326e-23
+3  pleural_contact  pleural_invasion   binary  144   39.0       0.492063  0.381931  0.602196  0.885614           0.424664               0.05179     0.641270        0.539716        0.742824     0.670330        0.562957        0.777703     0.640293        0.535344        0.745242     0.504518        0.390508        0.618528           NaN           NaN  8.856137e-01  8.856137e-01
+11:42:32 [INFO] aim1: Aim 1 summary: {'n_radiogenomic': 117, 'concept_x_pathway_pairs': 780, 'concept_x_pathway_sig_q<0.1': 12, 'perm_null_mean_sig': 0.468, 'perm_p_global': 0.01098901098901099, 'radiomics_features_in_map': 9, 'radiomics_x_pathway_sig_q<0.1': 32, 'radiomics_perm_null_mean_sig': 0.407, 'radiomics_perm_p_global': 0.000999000999000999}
+11:42:55 [INFO] analysis: Blocks available: {'R': (144, 373), 'F': (144, 4096), 'V': (144, 512), 'T': (144, 13), 'C': (144, 2048), 'G': (130, 60), 'K': (211, 4)}
+11:42:55 [INFO] egfr: EGFR core cohort: n=94, mutant=18
+11:43:03 [INFO] runner: K                            lr   early  AUC 0.692 (0.566-0.817)
+11:43:07 [INFO] runner: K                            rf   early  AUC 0.640 (0.511-0.768)
+11:43:10 [INFO] runner: K                            svm  early  AUC 0.175 (0.081-0.270)
+11:43:14 [INFO] runner: R                            lr   early  AUC 0.589 (0.436-0.743)
+11:43:18 [INFO] runner: R                            rf   early  AUC 0.575 (0.409-0.742)
+11:43:21 [INFO] runner: R                            svm  early  AUC 0.490 (0.353-0.626)
+11:43:31 [INFO] runner: F                            lr   early  AUC 0.499 (0.343-0.655)
+11:43:42 [INFO] runner: F                            rf   early  AUC 0.410 (0.263-0.557)
+11:43:51 [INFO] runner: F                            svm  early  AUC 0.567 (0.404-0.730)
+11:43:57 [INFO] runner: C                            lr   early  AUC 0.546 (0.376-0.716)
+11:44:02 [INFO] runner: C                            rf   early  AUC 0.546 (0.363-0.729)
+11:44:07 [INFO] runner: C                            svm  early  AUC 0.515 (0.369-0.661)
+11:44:11 [INFO] runner: V                            lr   early  AUC 0.571 (0.424-0.718)
+11:44:15 [INFO] runner: V                            rf   early  AUC 0.574 (0.435-0.713)
+11:44:18 [INFO] runner: V                            svm  early  AUC 0.471 (0.315-0.628)
+11:44:22 [INFO] runner: T                            lr   early  AUC 0.425 (0.258-0.593)
+11:44:26 [INFO] runner: T                            rf   early  AUC 0.420 (0.260-0.579)
+11:44:29 [INFO] runner: T                            svm  early  AUC 0.476 (0.319-0.633)
+11:44:33 [INFO] runner: G                            lr   early  AUC 0.877 (0.792-0.963)
+11:44:37 [INFO] runner: G                            rf   early  AUC 0.850 (0.724-0.976)
+11:44:41 [INFO] runner: G                            svm  early  AUC 0.852 (0.732-0.973)
+11:44:45 [INFO] runner: V+T                          lr   early  AUC 0.556 (0.401-0.711)
+11:44:49 [INFO] runner: V+T                          rf   early  AUC 0.519 (0.374-0.664)
+11:44:52 [INFO] runner: V+T                          svm  early  AUC 0.403 (0.267-0.539)
+slurmstepd: error: *** JOB 1259124 ON cn046 CANCELLED AT 2026-12-05T11:45:01 ***

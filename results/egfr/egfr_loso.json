@@ -1,0 +1,4 @@
+{
+  "feasible": false,
+  "reason": "site counts {'R01': 94}; mutants per site {'R01': 18} (need >=15 patients and >=5 per class per site)"
+}
